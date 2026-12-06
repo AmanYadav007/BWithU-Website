@@ -26,12 +26,12 @@ export const LANGUAGES: { id: LanguageId; label: string }[] = [
  */
 export const voiceSample = (id: string, lang: LanguageId) => `/voices/characters/${id}-${lang}.mp3`
 
-/** Rounded length of each sample in seconds (afinfo on public/voices/characters, Nov 2026). Shown before playing. */
+/** Rounded length of each sample in seconds (ffprobe on public/voices/characters, 6 Dec 2026: English re-recorded with the call's Pocket TTS voices). Shown before playing. */
 export const SAMPLE_SECONDS: Record<string, Record<LanguageId, number>> = {
-  aiko: { en: 3, hi: 6, es: 6 },
+  aiko: { en: 5, hi: 6, es: 6 },
   maya: { en: 3, hi: 5, es: 5 },
-  elena: { en: 3, hi: 6, es: 6 },
-  zara: { en: 3, hi: 6, es: 7 },
+  elena: { en: 5, hi: 6, es: 6 },
+  zara: { en: 5, hi: 6, es: 7 },
 }
 
 /** The one-line hint under the language picker, as the app words it (hint_<id>). */
