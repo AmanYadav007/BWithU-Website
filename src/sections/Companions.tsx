@@ -52,7 +52,7 @@ export function Companions() {
                         {on ? <Square size={15} /> : <Play size={15} />} {on ? 'Stop' : 'Hear her'}
                       </button>
                       <a href={callLink(f.id)} className="btn btn-ghost h-11 flex-1 px-4 text-[14.5px] !border-aurora-soft/50">
-                        <Phone size={15} /> Call her
+                        <Phone size={15} /> Call {f.name}
                       </a>
                     </div>
                   </div>

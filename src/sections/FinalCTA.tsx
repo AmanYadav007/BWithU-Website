@@ -18,7 +18,7 @@ export function FinalCTA({ faceId }: { faceId: string }) {
             </div>
             <h2 className="mx-auto mt-8 max-w-3xl text-[clamp(2.3rem,6vw,4.25rem)] leading-[1.04] font-semibold tracking-[-0.03em]">She’s ready when you are.</h2>
             <a href={callLink(face.id)} className="btn btn-primary mt-10 h-[60px] w-full max-w-[320px] px-9 text-[17px] font-semibold sm:w-auto">
-              Call now <ArrowRight size={19} />
+              Start free call <ArrowRight size={19} />
             </a>
             <p className="mt-5 text-[14px] text-ink-3">{site.freeMinutes} free minutes a day · No sign-up</p>
           </div>

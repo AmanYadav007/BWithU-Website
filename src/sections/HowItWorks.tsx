@@ -1,13 +1,14 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { Mic, MousePointerClick, Video } from 'lucide-react'
+import { ArrowRight, Mic, MousePointerClick, Video } from 'lucide-react'
+import { callLink, site } from '../lib/site'
 import { useRef } from 'react'
 import { Reveal } from '../components/Reveal'
 import { SectionHeader } from '../components/SectionHeader'
 
 const STEPS = [
-  { icon: MousePointerClick, title: 'Pick someone', body: 'Choose a companion.' },
-  { icon: Mic, title: 'Allow your mic', body: 'One tap, in your browser.' },
-  { icon: Video, title: 'Talk face to face', body: 'She answers out loud.' },
+  { icon: MousePointerClick, title: 'Pick her', body: 'Four companions, one for every mood.' },
+  { icon: Mic, title: 'Tap call', body: 'Opens in your browser. No sign-up.' },
+  { icon: Video, title: 'Talk', body: 'She answers out loud. Camera is your choice.' },
 ]
 
 export function HowItWorks() {
@@ -40,6 +41,12 @@ export function HowItWorks() {
             </Reveal>
           ))}
         </ol>
+        <div className="mt-14 flex flex-col items-center gap-3">
+          <a href={callLink('aiko')} data-cta="how" className="btn btn-primary h-[56px] px-9 text-[17px] font-semibold">
+            Start free call <ArrowRight size={19} />
+          </a>
+          <p className="text-[14px] text-ink-3">{site.freeMinutes} free minutes a day · No sign-up</p>
+        </div>
       </div>
     </section>
   )

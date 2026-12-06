@@ -8,7 +8,6 @@ import { Logo } from './Logo'
 const links = [
   { href: '/#companions', label: 'Companions' },
   { href: '/#how', label: 'How it works' },
-  { href: '/#privacy', label: 'Privacy' },
   { href: '/#faq', label: 'FAQ' },
 ]
 
@@ -49,7 +48,7 @@ export function Nav({ faceId }: { faceId: string }) {
 
         <div className="flex items-center gap-2">
           <a href={callLink(face.id)} className="btn btn-primary h-11 px-5 text-[15px] sm:px-6">
-            Call now
+            Start free call
           </a>
           <button
             type="button"
@@ -86,7 +85,7 @@ export function Nav({ faceId }: { faceId: string }) {
               </motion.a>
             ))}
             <a href={callLink(face.id)} className="btn btn-primary mt-auto h-14 text-[16px]">
-              Call now
+              Start free call
             </a>
           </motion.div>
         )}
