@@ -1,5 +1,5 @@
 import { useReducedMotion } from 'framer-motion'
-import { ArrowRight, Play } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { useEffect } from 'react'
 import BlurText from '../components/reactbits/BlurText'
 import { callLink, site } from '../lib/site'
@@ -43,40 +43,32 @@ export function Hero({ onFace }: { onFace: (id: string) => void }) {
           </div>
         </div>
 
-        <div className="mx-auto w-full max-w-[300px] sm:max-w-[340px] lg:max-w-none">
-          <p className="mb-3 flex items-center justify-center gap-2 text-[13px] font-medium text-ink-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-line-2 bg-space-2/80 px-3 py-1"><Play size={11} fill="currentColor" /> Preview</span>
-          </p>
-          <a
-            href={callLink(HERO_FACE)}
-            data-cta="hero-preview"
-            aria-label="Start your free call in the app"
-            className="group relative block aspect-[9/16] w-full cursor-pointer overflow-hidden rounded-[32px] bg-space-2 shadow-[0_0_0_1px_rgb(245_247_255/0.12),0_50px_110px_-30px_rgb(0_0_0/0.95)] sm:rounded-[40px]"
-          >
-            {reduce ? (
-              <img src="/hero/real-call-human-poster.jpg" alt="A video call between a person and Aiko, the BwithU companion." className="h-full w-full object-cover" />
-            ) : (
-              <video
-                className="h-full w-full object-cover"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                poster="/hero/real-call-human-poster.jpg"
-                aria-hidden
-              >
-                <source src="/hero/real-call-human.webm" type="video/webm" />
-                <source src="/hero/real-call-human.mp4" type="video/mp4" />
-              </video>
-            )}
-            {/* The footage has real call buttons baked in: fade them so it reads as a picture, not a control panel. */}
-            <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-t from-space via-space/85 to-transparent" />
-            <span aria-hidden className="absolute inset-0 grid place-items-center bg-space/45 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 group-active:opacity-100">
-              <span className="btn btn-primary h-[52px] px-6 text-[16px] font-semibold">Talk to Aiko in the app <ArrowRight size={18} /></span>
-            </span>
-          </a>
-          <p className="mt-4 text-center text-[13px] text-ink-3">Preview only. Your call happens in the app.</p>
+        {/* Ambient loop of a person on a call with Aiko. Purely decorative: not a link, nothing to press. */}
+        <div
+          role="img"
+          aria-label="A person on a video call with Aiko, the BwithU companion."
+          className="pointer-events-none relative mx-auto aspect-[5/7] w-full max-w-[300px] select-none overflow-hidden rounded-[32px] bg-space-2 shadow-[0_0_0_1px_rgb(245_247_255/0.12),0_50px_110px_-30px_rgb(0_0_0/0.95)] sm:max-w-[340px] sm:rounded-[40px] lg:max-w-none"
+        >
+          {reduce ? (
+            <img src="/hero/real-call-human-poster.jpg" alt="" className="h-full w-full object-cover" />
+          ) : (
+            <video
+              className="h-full w-full object-cover"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster="/hero/real-call-human-poster.jpg"
+              aria-hidden
+              tabIndex={-1}
+            >
+              <source src="/hero/real-call-human.webm" type="video/webm" />
+              <source src="/hero/real-call-human.mp4" type="video/mp4" />
+            </video>
+          )}
+          {/* Soft fade at the bottom edge so the window ends calmly. */}
+          <span aria-hidden className="absolute inset-x-0 bottom-0 h-[16%] bg-gradient-to-t from-space/90 to-transparent" />
         </div>
       </div>
     </section>
