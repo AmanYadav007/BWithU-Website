@@ -54,7 +54,7 @@ export function Hero({ onFace }: { onFace: (id: string) => void }) {
             className="group relative block aspect-[9/16] w-full cursor-pointer overflow-hidden rounded-[32px] bg-space-2 shadow-[0_0_0_1px_rgb(245_247_255/0.12),0_50px_110px_-30px_rgb(0_0_0/0.95)] sm:rounded-[40px]"
           >
             {reduce ? (
-              <img src="/hero/real-call-poster.jpg" alt="A real BwithU call: Aiko on screen, with captions." className="h-full w-full object-cover" />
+              <img src="/hero/real-call-human-poster.jpg" alt="A video call between a person and Aiko, the BwithU companion." className="h-full w-full object-cover" />
             ) : (
               <video
                 className="h-full w-full object-cover"
@@ -62,12 +62,12 @@ export function Hero({ onFace }: { onFace: (id: string) => void }) {
                 muted
                 loop
                 playsInline
-                preload="auto"
-                poster="/hero/real-call-poster.jpg"
+                preload="metadata"
+                poster="/hero/real-call-human-poster.jpg"
                 aria-hidden
               >
-                <source src="/hero/real-call.webm" type="video/webm" />
-                <source src="/hero/real-call.mp4" type="video/mp4" />
+                <source src="/hero/real-call-human.webm" type="video/webm" />
+                <source src="/hero/real-call-human.mp4" type="video/mp4" />
               </video>
             )}
             {/* The footage has real call buttons baked in: fade them so it reads as a picture, not a control panel. */}
