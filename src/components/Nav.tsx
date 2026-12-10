@@ -48,7 +48,8 @@ export function Nav({ faceId }: { faceId: string }) {
 
         <div className="flex items-center gap-2">
           <a href={callLink(face.id)} className="btn btn-primary h-11 px-5 text-[15px] sm:px-6">
-            Start free call
+            <span className="lg:hidden">Start free call</span>
+            <span className="hidden lg:inline">Start your free call</span>
           </a>
           <button
             type="button"
