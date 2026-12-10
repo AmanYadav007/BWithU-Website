@@ -45,7 +45,7 @@ export function Hero({ onFace }: { onFace: (id: string) => void }) {
   useEffect(() => onFace(HERO_FACE), [onFace])
 
   return (
-    <section id="top" className="relative overflow-x-clip pt-[92px] pb-16 sm:pt-28 lg:flex lg:min-h-[100svh] lg:items-center lg:pt-24 lg:pb-16">
+    <section id="top" className="relative overflow-x-clip pt-[76px] pb-4 lg:flex lg:min-h-[100svh] lg:items-center lg:pt-24 lg:pb-16">
       {/* Soft curved aurora sweep behind the window. Static, no animation. */}
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -right-[10%] top-[8%] h-[85%] w-[70%] rounded-full opacity-90" style={{ background: 'radial-gradient(closest-side, rgb(155 77 255 / 0.28), transparent)' }} />
@@ -65,31 +65,28 @@ export function Hero({ onFace }: { onFace: (id: string) => void }) {
       </div>
 
       <div className="container-x !px-6 lg:!px-8 relative grid items-center gap-12 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:gap-12">
-        <div className="text-center lg:text-left">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.05] py-1.5 pl-2.5 pr-4 text-[14px] font-medium text-ink-2 backdrop-blur">
-            <img src="/brand/icon-white.svg" alt="" width={16} height={16} aria-hidden className="block" />
-            AI Companion
-          </span>
+        <div className="contents text-center lg:block lg:text-left">
 
-          <h1 className="mt-7 text-[clamp(2rem,9.4vw,3.6rem)] leading-[1.02] font-bold tracking-[-0.035em] sm:text-[clamp(3.4rem,8vw,4.8rem)] lg:text-[clamp(3.4rem,5vw,4.8rem)]">
+          <h1 className="order-1 lg:mt-7 text-[clamp(2rem,9.4vw,3.6rem)] leading-[1.02] font-bold tracking-[-0.035em] lg:text-[clamp(3.4rem,5vw,4.8rem)]">
             <span className="block text-ink">Say hi.</span>
             <span className="text-gradient block pb-[0.12em]">She’s right here.</span>
             <span className="sr-only"> An AI companion you can video-call, in English, Hindi, Hinglish and Spanish.</span>
           </h1>
 
-          <p className="mx-auto mt-6 max-w-[26ch] text-[18px] leading-[1.5] text-ink-2 lg:mx-0 lg:text-[21px]">
+          <p className="mx-auto mt-6 hidden max-w-[26ch] text-[18px] leading-[1.5] text-ink-2 lg:mx-0 lg:block lg:text-[21px]">
             A face-to-face call with an AI companion, right in your browser.
           </p>
 
-          <div className="mt-9 flex justify-center lg:justify-start">
-            <a href={callLink(HERO_FACE)} data-cta="hero" className="btn btn-primary h-[60px] w-full max-w-[340px] px-10 text-[18px] font-semibold sm:w-auto lg:h-[64px]">
+          <div className="order-3 flex flex-col items-center gap-2.5 lg:mt-9 lg:items-start">
+            <a href={callLink(HERO_FACE)} data-cta="hero" className="btn btn-primary h-[54px] w-full max-w-[420px] px-10 text-[18px] font-semibold lg:h-[64px] lg:w-auto">
               Start your free call <ArrowRight size={20} />
             </a>
+            <p className="text-[13px] text-ink-3 lg:hidden">{site.freeMinutes} free minutes a day · no sign-up</p>
           </div>
 
-          <ul className="mt-12 flex flex-col items-center gap-4 text-[14px] text-ink-2 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-y-3 lg:justify-start">
+          <ul className="mt-12 hidden flex-col items-center gap-4 text-[14px] text-ink-2 lg:flex lg:flex-row lg:flex-wrap lg:gap-y-3 lg:justify-start">
             {FEATURES.map(({ Icon, label }, i) => (
-              <li key={label} className={`flex items-center gap-2 sm:px-4 sm:first:pl-0 sm:whitespace-nowrap ${i > 0 ? 'sm:border-l sm:border-white/15' : ''}`}>
+              <li key={label} className={`flex items-center gap-2 lg:px-4 lg:first:pl-0 lg:whitespace-nowrap ${i > 0 ? 'lg:border-l lg:border-white/15' : ''}`}>
                 <Icon size={18} strokeWidth={1.4} className="shrink-0 text-ink-3" aria-hidden />
                 {label}
               </li>
@@ -101,7 +98,7 @@ export function Hero({ onFace }: { onFace: (id: string) => void }) {
         <div
           role="img"
           aria-label="A person on a video call with Aiko, the BwithU companion."
-          className="pointer-events-none relative mx-auto aspect-[15/16] w-full max-w-[520px] select-none overflow-hidden rounded-[clamp(28px,3.4vw,48px)] bg-space-2 shadow-[0_0_0_1px_rgb(245_247_255/0.16),inset_0_1px_0_rgb(255_255_255/0.28),0_60px_120px_-30px_rgb(0_0_0/0.9),0_0_90px_-20px_rgb(155_77_255/0.35)] lg:max-w-none"
+          className="pointer-events-none relative order-2 mx-auto aspect-[4/5] h-[calc(100svh-336px)] min-h-[240px] max-w-full select-none overflow-hidden lg:h-auto lg:w-full lg:max-w-none lg:aspect-[15/16] select-none overflow-hidden rounded-[clamp(28px,3.4vw,48px)] bg-space-2 shadow-[0_0_0_1px_rgb(245_247_255/0.16),inset_0_1px_0_rgb(255_255_255/0.28),0_60px_120px_-30px_rgb(0_0_0/0.9),0_0_90px_-20px_rgb(155_77_255/0.35)] lg:max-w-none"
         >
           <Clip name="aiko-call" reduce={reduce} className="absolute inset-0 h-full w-full object-cover" />
           {/* Frosted inner edge */}
@@ -123,7 +120,7 @@ export function Hero({ onFace }: { onFace: (id: string) => void }) {
             </span>
           </div>
 
-          <div className="absolute left-[4%] top-[17%] w-[22%]">
+          <div className="absolute left-[4%] top-[17%] w-[30%] lg:w-[22%]">
             <div className="relative aspect-[9/10] overflow-hidden rounded-[clamp(12px,1.6vw,22px)] border border-white/20 shadow-[0_10px_30px_-8px_rgb(0_0_0/0.6)]">
               <Clip name="you-call" reduce={reduce} className="h-full w-full object-cover" />
               <span className="absolute left-1/2 top-[7%] -translate-x-1/2 rounded-full bg-black/40 px-2.5 py-0.5 text-[clamp(10px,1.1vw,14px)] font-semibold text-ink backdrop-blur-md">You</span>
