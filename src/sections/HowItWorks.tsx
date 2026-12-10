@@ -1,72 +1,52 @@
-import { motion, useReducedMotion } from 'framer-motion'
-import { Globe, UserRound, Video, type LucideIcon } from 'lucide-react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { ArrowRight, Mic, MousePointerClick, Video } from 'lucide-react'
+import { callLink, site } from '../lib/site'
+import { useRef } from 'react'
 import { Reveal } from '../components/Reveal'
+import { SectionHeader } from '../components/SectionHeader'
 
-const steps: { icon: LucideIcon; ring: string; title: string; body: string }[] = [
-  { icon: UserRound, ring: 'border-aurora', title: 'Pick a companion', body: 'Four companions, each with her own voice and personality. Listen to each one first.' },
-  { icon: Globe, ring: 'border-iris', title: 'Pick your language', body: 'English, Hindi and Hinglish, or Spanish. On your first call they ask what to call you.' },
-  { icon: Video, ring: 'border-cyan', title: 'Start talking', body: 'Allow the microphone and they pick up and say hi. Speak naturally. That’s it.' },
+const STEPS = [
+  { icon: MousePointerClick, title: 'Pick her', body: 'Four companions, one for every mood.' },
+  { icon: Mic, title: 'Tap call', body: 'Opens in your browser. No sign-up.' },
+  { icon: Video, title: 'Talk', body: 'She answers out loud. Camera is your choice.' },
 ]
 
-const ease = [0.22, 1, 0.36, 1] as const
-
 export function HowItWorks() {
+  const ref = useRef<HTMLOListElement>(null)
   const reduce = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 80%', 'end 60%'] })
+  const p = useTransform(scrollYProgress, [0, 1], [0, 1])
   return (
     <section id="how" className="relative py-20 sm:py-28">
       <div className="container-x">
-        <Reveal className="sm:text-center">
-          <span className="eyebrow">How it works</span>
-          <h2 className="h2 mt-4">Talking in under a minute.</h2>
-        </Reveal>
-
-        <ol className="relative mt-14 grid gap-10 md:mt-20 md:grid-cols-3 md:gap-6">
-          {/* The line that joins the steps: across on desktop, down on phones. */}
-          <span aria-hidden className="absolute top-9 right-[16.6%] left-[16.6%] hidden h-0.5 bg-white/10 md:block" />
-          <motion.span
-            aria-hidden
-            initial={reduce ? false : { scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, margin: '-120px' }}
-            transition={{ duration: 1.2, ease }}
-            className="absolute top-9 right-[16.6%] left-[16.6%] hidden h-0.5 origin-left bg-gradient-to-r from-aurora via-iris to-cyan md:block"
-          />
-          <motion.span
-            aria-hidden
-            initial={reduce ? false : { scaleY: 0 }}
-            whileInView={{ scaleY: 1 }}
-            viewport={{ once: true, margin: '-120px' }}
-            transition={{ duration: 1.2, ease }}
-            className="absolute top-9 bottom-24 left-[35px] w-0.5 origin-top bg-gradient-to-b from-aurora via-iris to-cyan md:hidden"
-          />
-
-          {steps.map((s, i) => {
-            const last = i === steps.length - 1
-            return (
-              <motion.li
-                key={s.title}
-                initial={reduce ? false : { opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-120px' }}
-                transition={{ duration: 0.6, delay: 0.4 * i, ease }}
-                className="relative flex gap-6 md:flex-col md:items-center md:gap-0 md:text-center"
-              >
-                <span
-                  className={`relative grid h-[72px] w-[72px] shrink-0 place-items-center rounded-full border-2 ${s.ring} ${
-                    last ? 'bg-gradient-to-br from-aurora-deep via-violet to-cyan' : 'bg-space-2'
-                  } shadow-[0_0_40px_-6px_rgb(168_85_247/0.5)]`}
-                >
-                  <s.icon size={26} />
-                </span>
-                <span>
-                  <span className="block text-[12px] font-semibold tracking-[0.15em] text-ink-3 md:mt-8">{String(i + 1).padStart(2, '0')}</span>
-                  <h3 className="mt-2 text-[21px] font-semibold tracking-[-0.015em] sm:text-[24px]">{s.title}</h3>
-                  <p className="mt-2 max-w-[18.5rem] text-[15.5px] leading-relaxed text-ink-3 md:mx-auto">{s.body}</p>
-                </span>
-              </motion.li>
-            )
-          })}
+        <SectionHeader eyebrow="How it works" title="Three taps to hello." align="center" />
+        <ol ref={ref} className="relative mt-16 grid gap-12 md:grid-cols-3 md:gap-6">
+          {/* the connecting line: horizontal on desktop, vertical on mobile */}
+          <div aria-hidden className="absolute top-8 left-[16.6%] hidden h-px w-[66.6%] bg-line-2 md:block">
+            <motion.div style={{ scaleX: reduce ? 1 : p }} className="h-full origin-left bg-gradient-to-r from-aurora-soft to-cyan" />
+          </div>
+          <div aria-hidden className="absolute top-8 bottom-8 left-8 w-px bg-line-2 md:hidden">
+            <motion.div style={{ scaleY: reduce ? 1 : p }} className="h-full origin-top bg-gradient-to-b from-aurora-soft to-cyan" />
+          </div>
+          {STEPS.map(({ icon: Icon, title, body }, i) => (
+            <Reveal as="li" key={title} delay={i * 0.12} className="relative flex items-start gap-5 md:flex-col md:items-center md:text-center">
+              <span className="relative z-10 grid h-16 w-16 shrink-0 place-items-center rounded-full border border-line-2 bg-space-2">
+                <Icon size={26} strokeWidth={1.6} className="text-aurora-soft" />
+                <span className="absolute -top-1 -right-1 grid h-6 w-6 place-items-center rounded-full bg-space-3 text-[12px] font-semibold text-ink-2 ring-1 ring-line-2">{i + 1}</span>
+              </span>
+              <div>
+                <h3 className="text-[22px] font-semibold tracking-[-0.012em]">{title}</h3>
+                <p className="mt-1 text-[16px] text-ink-2">{body}</p>
+              </div>
+            </Reveal>
+          ))}
         </ol>
+        <div className="mt-14 flex flex-col items-center gap-3">
+          <a href={callLink('aiko')} data-cta="how" className="btn btn-primary h-[56px] px-9 text-[17px] font-semibold">
+            Start free call <ArrowRight size={19} />
+          </a>
+          <p className="text-[14px] text-ink-3">{site.freeMinutes} free minutes a day · No sign-up</p>
+        </div>
       </div>
     </section>
   )

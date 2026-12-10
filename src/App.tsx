@@ -1,31 +1,34 @@
+import { useState } from 'react'
 import { Background } from './components/Background'
 import { Footer } from './components/Footer'
 import { Nav } from './components/Nav'
-import { Faces } from './sections/Faces'
+import { Companions } from './sections/Companions'
 import { FAQ } from './sections/FAQ'
-import { Features } from './sections/Features'
 import { FinalCTA } from './sections/FinalCTA'
 import { Hero } from './sections/Hero'
 import { HowItWorks } from './sections/HowItWorks'
-import { Privacy } from './sections/Privacy'
-import { Voices } from './sections/Voices'
-import { YourOwn } from './sections/YourOwn'
+import { Languages } from './sections/Languages'
+import { Moments } from './sections/Moments'
+import { PrivateByDesign } from './sections/PrivateByDesign'
+import { AlwaysHere } from './sections/AlwaysHere'
 
 export default function App() {
+  const [faceId, setFaceId] = useState('aiko')
+
   return (
     <>
       <Background />
-      <Nav />
+      <Nav faceId={faceId} />
       <main>
-        <Hero />
-        <Features />
-        <Faces />
-        <Voices />
+        <Hero onFace={setFaceId} />
         <HowItWorks />
-        <YourOwn />
-        <Privacy />
+        <Companions />
+        <Languages />
+        <PrivateByDesign />
+        <Moments />
+        <AlwaysHere />
         <FAQ />
-        <FinalCTA />
+        <FinalCTA faceId={faceId} />
       </main>
       <Footer />
     </>
