@@ -33,9 +33,10 @@ export function Nav({ faceId }: { faceId: string }) {
         scrolled || open ? 'border-line bg-space-2/85 backdrop-blur-xl' : 'border-transparent'
       }`}
     >
-      <nav aria-label="Main" className="container-x flex h-16 items-center justify-between lg:h-[84px]">
+      <nav aria-label="Main" className="container-x flex h-14 items-center justify-between lg:h-[84px]">
         <a href="/" aria-label="BwithU home">
-          <Logo size={34} />
+          <span className="lg:hidden"><Logo size={26} /></span>
+          <span className="hidden lg:block"><Logo size={34} /></span>
         </a>
 
         <div className="hidden items-center gap-10 lg:flex">
@@ -47,13 +48,12 @@ export function Nav({ faceId }: { faceId: string }) {
         </div>
 
         <div className="flex items-center gap-2">
-          <a href={callLink(face.id)} className="btn btn-primary h-11 px-5 text-[15px] sm:px-6">
-            <span className="lg:hidden">Start free call</span>
-            <span className="hidden lg:inline">Start your free call</span>
-          </a>
+          <div className="hidden lg:block">
+            <a href={callLink(face.id)} className="btn btn-primary h-11 px-6 text-[15px]">Start your free call</a>
+          </div>
           <button
             type="button"
-            className="grid h-11 w-11 place-items-center rounded-full border border-white/12 bg-white/5 text-ink lg:hidden"
+            className="grid h-10 w-10 place-items-center rounded-full border border-white/12 bg-white/5 text-ink lg:hidden"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
@@ -70,7 +70,7 @@ export function Nav({ faceId }: { faceId: string }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="flex h-[calc(100dvh-64px)] flex-col border-t border-line bg-space px-5 pt-4 pb-8 lg:hidden"
+            className="flex h-[calc(100dvh-56px)] flex-col border-t border-line bg-space px-5 pt-4 pb-8 lg:hidden"
           >
             {links.map((l, i) => (
               <motion.a

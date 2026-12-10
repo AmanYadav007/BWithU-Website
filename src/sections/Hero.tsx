@@ -45,7 +45,7 @@ export function Hero({ onFace }: { onFace: (id: string) => void }) {
   useEffect(() => onFace(HERO_FACE), [onFace])
 
   return (
-    <section id="top" className="relative overflow-x-clip pt-[76px] pb-4 lg:flex lg:min-h-[100svh] lg:items-center lg:pt-24 lg:pb-16">
+    <section id="top" className="relative overflow-x-clip pt-[68px] pb-4 lg:flex lg:min-h-[100svh] lg:items-center lg:pt-24 lg:pb-16">
       {/* Soft curved aurora sweep behind the window. Static, no animation. */}
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -right-[10%] top-[8%] h-[85%] w-[70%] rounded-full opacity-90" style={{ background: 'radial-gradient(closest-side, rgb(155 77 255 / 0.28), transparent)' }} />
@@ -98,7 +98,7 @@ export function Hero({ onFace }: { onFace: (id: string) => void }) {
         <div
           role="img"
           aria-label="A person on a video call with Aiko, the BwithU companion."
-          className="pointer-events-none relative order-2 mx-auto aspect-[4/5] h-[calc(100svh-336px)] min-h-[240px] max-w-full select-none overflow-hidden lg:h-auto lg:w-full lg:max-w-none lg:aspect-[15/16] select-none overflow-hidden rounded-[clamp(28px,3.4vw,48px)] bg-space-2 shadow-[0_0_0_1px_rgb(245_247_255/0.16),inset_0_1px_0_rgb(255_255_255/0.28),0_60px_120px_-30px_rgb(0_0_0/0.9),0_0_90px_-20px_rgb(155_77_255/0.35)] lg:max-w-none"
+          className="pointer-events-none relative order-2 mx-auto aspect-[4/5] h-[calc(100svh-330px)] min-h-[240px] max-w-full select-none overflow-hidden lg:h-auto lg:w-full lg:max-w-none lg:aspect-[15/16] select-none overflow-hidden rounded-[clamp(28px,3.4vw,48px)] bg-space-2 shadow-[0_0_0_1px_rgb(245_247_255/0.16),inset_0_1px_0_rgb(255_255_255/0.28),0_60px_120px_-30px_rgb(0_0_0/0.9),0_0_90px_-20px_rgb(155_77_255/0.35)] lg:max-w-none"
         >
           <Clip name="aiko-call" reduce={reduce} className="absolute inset-0 h-full w-full object-cover" />
           {/* Frosted inner edge */}
