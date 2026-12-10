@@ -64,14 +64,14 @@ export function Hero({ onFace }: { onFace: (id: string) => void }) {
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-space" />
       </div>
 
-      <div className="container-x relative grid items-center gap-12 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:gap-12">
+      <div className="container-x !px-6 lg:!px-8 relative grid items-center gap-12 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:gap-12">
         <div className="text-center lg:text-left">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.05] py-1.5 pl-2.5 pr-4 text-[14px] font-medium text-ink-2 backdrop-blur">
             <img src="/brand/icon-white.svg" alt="" width={16} height={16} aria-hidden className="block" />
             AI Companion
           </span>
 
-          <h1 className="mt-7 text-[clamp(2.9rem,10.5vw,3.6rem)] leading-[1.02] font-bold tracking-[-0.035em] sm:text-[clamp(3.4rem,8vw,4.8rem)] lg:text-[clamp(3.4rem,5vw,4.8rem)]">
+          <h1 className="mt-7 text-[clamp(2rem,9.4vw,3.6rem)] leading-[1.02] font-bold tracking-[-0.035em] sm:text-[clamp(3.4rem,8vw,4.8rem)] lg:text-[clamp(3.4rem,5vw,4.8rem)]">
             <span className="block text-ink">Say hi.</span>
             <span className="text-gradient block pb-[0.12em]">She’s right here.</span>
             <span className="sr-only"> An AI companion you can video-call, in English, Hindi, Hinglish and Spanish.</span>
