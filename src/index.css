@@ -220,3 +220,10 @@
 @media (max-width: 767px) {
   .aurora-a, .aurora-b, .aurora-c, .aurora-d { height: 40vh; }
 }
+
+/* Hero call window: animated voice-wave icon on the "Aiko" chip. Static with reduced motion. */
+.voice-wave i { height: 40%; animation: voice-wave 1.1s ease-in-out infinite; }
+.voice-wave i:nth-child(2), .voice-wave i:nth-child(4) { height: 70%; }
+.voice-wave i:nth-child(3) { height: 100%; }
+@keyframes voice-wave { 0%, 100% { transform: scaleY(0.45); } 50% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .voice-wave i { animation: none; } }
