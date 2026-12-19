@@ -1,0 +1,22 @@
+# BwithU
+
+> BwithU is an AI companion you video-call in your browser. Pick a companion, tap start, and talk. She talks back in a real voice with a live 3D face. Free: 7 minutes a day, no sign-up, no install.
+
+## Key facts
+- Languages: English, Hindi, Hinglish, Spanish.
+- Companions: Aiko, Maya, Elena, Zara.
+- Privacy: calls are not recorded or stored. What she remembers stays on your device, and you can delete it.
+- Built in India by Aman Yadav (founder), a solo founder who works with a team of AI agents. Motto: "Boring discipline."
+- It is an AI, not a real person.
+
+## Links
+- Website: https://bwithu.live/
+- Start a free call: https://app.bwithu.live/
+- About: https://bwithu.live/#about
+- Founder: https://bwithu.live/#founder
+- Privacy: https://app.bwithu.live/ui/privacy.html
+- Terms: https://app.bwithu.live/ui/terms.html
+- X: https://x.com/BwithU0
+- Instagram: https://www.instagram.com/bwith_u00/
+- LinkedIn: https://www.linkedin.com/company/bwithu-ai
+- Contact: hello@bwithu.live

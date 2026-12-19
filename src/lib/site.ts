@@ -12,6 +12,7 @@ export const site = {
   email: 'hello@bwithu.live',
   x: 'https://x.com/BwithU0',
   instagram: 'https://www.instagram.com/bwith_u00/',
+  linkedin: 'https://www.linkedin.com/company/bwithu-ai',
   /** Free talk time per person per day and per call (matches the app's limits). */
   freeMinutes: 7,
   /**

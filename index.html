@@ -16,6 +16,7 @@
     <link rel="canonical" href="https://bwithu.live/" />
     <meta name="theme-color" content="#080a12" />
     <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
 
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -33,7 +34,7 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@BwithUAI" />
+    <meta name="twitter:site" content="@BwithU0" />
     <meta name="twitter:title" content="BwithU — Someone to talk to. Face to face." />
     <meta name="twitter:description" content="A warm AI companion you can video-call in your browser. No app, no sign-up." />
     <meta name="twitter:image" content="https://bwithu.live/og.png" />
@@ -43,40 +44,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="preload" as="image" href="/faces/aiko.jpg" />
 
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "BwithU",
-        "applicationCategory": "LifestyleApplication",
-        "operatingSystem": "Any (web browser)",
-        "browserRequirements": "Chrome, Safari or Edge with a microphone",
-        "description": "A warm AI companion you can video-call in your browser. Pick a companion, talk in English, Hinglish or Spanish.",
-        "url": "https://bwithu.live/",
-        "image": "https://bwithu.live/og.png",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-      }
-    </script>
-    <!-- Keep in sync with src/sections/FAQ.tsx -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          { "@type": "Question", "name": "Is BwithU free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Everyone gets 7 free minutes a day, and a single call can run up to 7 minutes. No card, no trial." } },
-          { "@type": "Question", "name": "Do I need to download an app or make an account?", "acceptedAnswer": { "@type": "Answer", "text": "No. Open app.bwithu.live in your browser, pick a companion and start talking. There's nothing to install or sign up for." } },
-          { "@type": "Question", "name": "Is it a real person?", "acceptedAnswer": { "@type": "Answer", "text": "No. Your companion is an AI with a lifelike face and voice. It will always tell you it's an AI if you ask." } },
-          { "@type": "Question", "name": "Are my calls recorded?", "acceptedAnswer": { "@type": "Answer", "text": "No. Your voice is sent to our AI providers to understand you and reply in real time, and then it's gone. We don't store audio or transcripts." } },
-          { "@type": "Question", "name": "Which devices work?", "acceptedAnswer": { "@type": "Answer", "text": "Chrome, Safari and Edge on phones, tablets and computers. Headphones give the smoothest conversation, so your companion doesn't hear itself." } },
-          { "@type": "Question", "name": "What languages can I speak?", "acceptedAnswer": { "@type": "Answer", "text": "English, Hindi and Hinglish, or Spanish. Pick your language before the call, and your companion talks with you in it, in a natural voice. In Hinglish they mix Hindi and English the way friends really do." } },
-          { "@type": "Question", "name": "Can I make a companion from my own photo?", "acceptedAnswer": { "@type": "Answer", "text": "Soon. Join the list and we'll email you when it's ready. Custom companions will be private to you." } }
-        ]
-      }
-    </script>
+    <!--JSONLD-->
     <link rel="preload" as="image" href="/faces/hd/aiko.webp" fetchpriority="high" />
 </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--STATIC--></div>
     <noscript>BwithU is a warm AI companion you can video-call at https://app.bwithu.live. Please enable JavaScript to see this site.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
