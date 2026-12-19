@@ -152,3 +152,9 @@ export const companyFacts: { label: string; value: string }[] = [
   { label: 'Programs', value: 'NVIDIA Inception · AWS Activate' },
   { label: 'Contact', value: 'hello@bwithu.live' },
 ]
+
+/** "Thank you" credits on the About page: services and open-source work BwithU is built with. Names only (no logos). */
+export const thanks = {
+  partners: ['Anthropic (Claude Code)', 'NVIDIA', 'Sarvam AI', 'Modal', 'Cloudflare', 'Contabo', 'PostHog', 'Microsoft'],
+  openSource: ['OpenAvatarChat', 'LAM', 'Pocket TTS by Kyutai', 'Silero VAD', 'SenseVoice', 'faster-whisper'],
+}
