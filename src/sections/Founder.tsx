@@ -1,6 +1,4 @@
 import { Github, Instagram, Linkedin, Twitter } from 'lucide-react'
-import { Reveal } from '../components/Reveal'
-import { SectionHeader } from '../components/SectionHeader'
 import { founder, founderSocials } from '../lib/seoData'
 
 const icons = [
@@ -10,54 +8,45 @@ const icons = [
   { key: 'github', label: 'GitHub', Icon: Github },
 ] as const
 
-export function Founder() {
+/** Quiet founder note at the bottom of About. Deliberately small, no highlight (Aman, 19 Dec). */
+export function FounderNote() {
   const shown = icons.filter((i) => founderSocials[i.key])
   return (
-    <section id="founder" className="relative py-20 sm:py-28">
-      <div className="container-x">
-        <div className="grid items-center gap-12 md:grid-cols-[minmax(0,320px)_1fr] md:gap-16">
-          <Reveal>
-            <img
-              src={founder.photo}
-              alt={founder.alt}
-              width={720}
-              height={894}
-              loading="lazy"
-              className="mx-auto w-full max-w-[320px] rounded-3xl border border-line object-cover"
-            />
-          </Reveal>
-          <div>
-            <SectionHeader eyebrow="Founder" title={founder.motto} />
-            <Reveal className="mt-6 max-w-xl">
-              <p className="text-[19px] font-semibold">{founder.name}, founder of BwithU.</p>
-              <ul className="mt-5 space-y-3 text-[17px] leading-relaxed text-ink-2">
-                <li>Solo founder, building from India.</li>
-                <li>Builds with a team of AI agents he manages.</li>
-                <li>Asks one question every day: “How would Apple do it?”</li>
-                <li>Free first. India first.</li>
-              </ul>
-              {/* TODO(Aman): longer bio goes here. Send it to the Manager and it will be added. */}
-              {shown.length > 0 && (
-                <ul className="mt-8 flex gap-3" aria-label="Aman Yadav on social media">
-                  {shown.map(({ key, label, Icon }) => (
-                    <li key={key}>
-                      <a
-                        href={founderSocials[key]}
-                        target="_blank"
-                        rel="noopener me"
-                        aria-label={`${label}: Aman Yadav`}
-                        className="grid h-11 w-11 place-items-center rounded-full border border-line-2 text-ink-2 transition-colors hover:border-aurora hover:text-ink"
-                      >
-                        <Icon size={20} aria-hidden />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </Reveal>
-          </div>
-        </div>
+    <div id="founder" className="mt-16 flex max-w-2xl items-center gap-4 border-t border-line pt-8">
+      <span className="h-14 w-14 shrink-0 overflow-hidden rounded-full">
+      <span className="h-14 w-14 shrink-0 overflow-hidden rounded-full">
+      <img
+        src={founder.photo}
+        alt={founder.alt}
+        width={56}
+        height={56}
+        loading="lazy"
+        className="h-14 w-14 shrink-0 rounded-full object-cover object-[50%_22%] scale-[1.6]"
+      />
+      </span>
+      <div className="min-w-0 text-[15px] leading-relaxed text-ink-2">
+        <p>
+          Built by {founder.name}, founder. <span className="text-ink-3">“{founder.motto.replace(/\.$/, '')}.”</span>
+        </p>
+        {/* TODO(Aman): one or two lines of bio can go here later. */}
+        {shown.length > 0 && (
+          <ul className="mt-2 flex gap-3" aria-label="Aman Yadav on social media">
+            {shown.map(({ key, label, Icon }) => (
+              <li key={key}>
+                <a
+                  href={founderSocials[key]}
+                  target="_blank"
+                  rel="noopener me"
+                  aria-label={`${label}: Aman Yadav`}
+                  className="text-ink-3 transition-colors hover:text-ink"
+                >
+                  <Icon size={16} aria-hidden />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
-    </section>
+    </div>
   )
 }

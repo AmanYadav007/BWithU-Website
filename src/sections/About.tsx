@@ -2,6 +2,7 @@ import { Check } from 'lucide-react'
 import { Reveal } from '../components/Reveal'
 import { SectionHeader } from '../components/SectionHeader'
 import { aboutLines, journey } from '../lib/seoData'
+import { FounderNote } from './Founder'
 
 export function About() {
   return (
@@ -34,6 +35,7 @@ export function About() {
             ))}
           </ol>
         </Reveal>
+        <FounderNote />
       </div>
     </section>
   )
