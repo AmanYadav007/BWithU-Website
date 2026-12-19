@@ -11,10 +11,11 @@ const seoHtml = () => ({
   name: 'seo-html',
   transformIndexHtml: (html: string) =>
     html
-      .replace('<!--JSONLD-->', buildJsonLd().map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n    '))
-      .replace('<!--STATIC-->', buildStaticHtml()),
+      .replace('<!--JSONLD-->', `<!--JSONLD-START-->${buildJsonLd().map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n    ')}<!--JSONLD-END-->`)
+      .replace('<!--STATIC-->', `<!--STATIC-START-->${buildStaticHtml()}<!--STATIC-END-->`),
 })
 
+// About: dist/about/index.html from the built homepage shell (build/about.ts).
 // Blog: every content/blog/*.md (not draft) becomes static HTML at dist/blog/<slug>/index.html, plus list, RSS and sitemap entries.
 const blogPages = () => ({
   name: 'blog-pages',
@@ -29,7 +30,7 @@ const blogPages = () => ({
     }
     out('blog/index.html', renderList(posts, tokens))
     for (const p of posts) out(`blog/${p.slug}/index.html`, renderPost(p, tokens))
-    out('about/index.html', renderAbout(tokens))
+    out('about/index.html', renderAbout(readFileSync('dist/index.html', 'utf8')))
     out('blog/rss.xml', renderRss(posts))
     const sm = readFileSync('dist/sitemap.xml', 'utf8')
     out('sitemap.xml', sm.replace('</urlset>', `${sitemapEntries(posts)}\n</urlset>`))

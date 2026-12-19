@@ -3,12 +3,16 @@ import { createRoot } from 'react-dom/client'
 import { MotionConfig } from 'framer-motion'
 import './index.css'
 import App from './App'
+import About from './pages/About'
 import { startWarmup } from './lib/warmup'
+
+// /about/ is its own prerendered page (dist/about/index.html) that loads this same bundle.
+const isAbout = /^\/about\/?$/.test(location.pathname)
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <MotionConfig reducedMotion="user">
-      <App />
+      {isAbout ? <About /> : <App />}
     </MotionConfig>
   </StrictMode>,
 )

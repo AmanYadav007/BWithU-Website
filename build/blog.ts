@@ -6,6 +6,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { marked } from 'marked'
 import { URL_SITE, founder } from '../src/lib/seoData.ts'
+import { APP_URL, CONTACT_EMAIL, footerLinks, navLinks } from '../src/lib/links.ts'
 
 export type Post = {
   title: string
@@ -76,21 +77,7 @@ const css = (tokens: string) => `${tokens}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--color-background-body);color:var(--color-text-primary);font-family:Manrope,system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
 a{color:var(--color-text-accent)}
-header.top{display:flex;align-items:center;justify-content:space-between;max-width:720px;margin:0 auto;padding:20px 20px}
-header.top a{color:var(--ink);text-decoration:none;font-weight:700}header.top{gap:16px}header.top a.logo{display:flex;flex:none}header.top a.logo img{height:26px;width:auto}@media(max-width:440px){header.top a.logo img{height:20px}header.top nav{gap:12px}header.top nav a{font-size:14px}header.top nav a.go{padding:7px 12px}header.top{padding:16px}}
-header.top nav{display:flex;align-items:center;gap:18px}
-header.top nav a{font-weight:500;color:var(--ink-2);font-size:15px}
-header.top nav a.go{background:var(--aurora);color:#fff;font-weight:700;padding:8px 16px;border-radius:999px;white-space:nowrap}
-@media(max-width:520px){header.top nav a.hide{display:none}}
-.tl{list-style:none;margin:1.5em 0 0;padding:0 0 0 0;border-left:1px solid var(--line-2)}.tl li{position:relative;padding:0 0 28px 24px;margin:0}
-.tl li:before{content:"";position:absolute;left:-5px;top:10px;width:10px;height:10px;border-radius:50%;background:var(--aurora)}
-.tl .w{font-size:14px;color:var(--ink-3);margin:0}.tl .tt{font-size:19px;font-weight:700;color:var(--ink);margin:2px 0 0}.tl .x{font-size:16px;margin:2px 0 0}
-.diff{list-style:none;padding:0}.diff li{color:var(--ink);padding-left:28px;position:relative;font-size:17px}.diff li:before{content:"\\2713";position:absolute;left:0;color:var(--cyan,#4fd8ff)}
 .eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
-.founder{display:flex;align-items:center;gap:16px;margin-top:64px;padding-top:28px;border-top:1px solid var(--line)}
-.founder .ph{width:56px;height:56px;border-radius:50%;overflow:hidden;flex:none}.founder img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.25);border-radius:0}
-.founder p{margin:0;font-size:15px;line-height:1.6}.founder .q{color:var(--ink-3)}
-.founder ul{list-style:none;display:flex;gap:14px;padding:0;margin:6px 0 0}.founder ul li{margin:0;font-size:14px}.founder ul a{color:var(--ink-3)}
 main{max-width:720px;margin:0 auto;padding:32px 20px 80px}
 h1{font-size:clamp(30px,6vw,44px);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
 h2{font-size:24px;margin:2.2em 0 .5em;letter-spacing:-.01em}h3{font-size:19px;margin:1.8em 0 .4em}
@@ -105,7 +92,26 @@ pre{background:var(--space-2);padding:16px;border-radius:12px;overflow:auto}pre 
 .post-list p{margin:6px 0 0;font-size:16px}
 .cta{margin-top:56px;padding:24px;border:1px solid var(--line-2);border-radius:20px;background:var(--glass)}
 .cta a.b{display:inline-block;margin-top:8px;padding:12px 22px;border-radius:999px;background:var(--aurora);color:#fff;font-weight:700;text-decoration:none}
-footer.f{max-width:720px;margin:0 auto;padding:24px 20px 48px;color:var(--ink-3);font-size:14px;border-top:1px solid var(--line)}
+/* Header and footer: hand-matched to src/components/Nav.tsx and Footer.tsx (same logo file and sizes). */
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}@media(min-width:640px){.wrap{padding:0 24px}}@media(min-width:1024px){.wrap{padding:0 32px}}
+header.top{position:sticky;top:0;z-index:50;border-bottom:1px solid rgb(245 246 250/.08);background:rgb(23 27 43/.85);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+header.top nav{display:flex;align-items:center;justify-content:space-between;height:56px}
+header.top .logo{display:block}header.top .logo img{display:block;height:26px;width:auto;border-radius:0}
+header.top .links{display:none;gap:40px}header.top .links a{font-size:15px;font-weight:500;color:#c3c7d9;text-decoration:none;transition:color .2s}header.top .links a:hover{color:#f5f6fa}
+a.go{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 24px;border-radius:999px;color:#fff;font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap;background:linear-gradient(100deg,#9b4dff 0%,#7c3aed 55%,#38bdf8 130%);box-shadow:inset 0 1px 0 rgb(255 255 255/.25),0 10px 30px -10px rgb(155 77 255/.7)}
+header.top .go{display:none}
+header.top details{position:static}header.top summary{list-style:none;cursor:pointer;display:grid;place-items:center;width:40px;height:40px;border-radius:999px;border:1px solid rgb(255 255 255/.12);background:rgb(255 255 255/.05);color:#f5f6fa}
+header.top summary::-webkit-details-marker{display:none}header.top summary .x{display:none}header.top details[open] summary .x{display:block}header.top details[open] summary .m{display:none}
+header.top .panel{position:absolute;left:0;right:0;top:56px;height:calc(100dvh - 56px);display:flex;flex-direction:column;background:#080a12;border-top:1px solid rgb(245 246 250/.08);padding:16px 20px 32px}
+header.top .panel a{border-bottom:1px solid rgb(245 246 250/.08);padding:20px 0;font-size:24px;font-weight:600;letter-spacing:-.012em;color:#f5f6fa;text-decoration:none}
+header.top .panel a.go{margin-top:auto;height:56px;border:0;padding:0;font-size:16px;font-weight:500;justify-content:center}
+@media(min-width:1024px){header.top nav{height:84px}header.top .logo img{height:34px}header.top .links,header.top .go{display:flex}header.top details{display:none}}
+footer.f{margin-top:40px}footer.f .top{display:flex;flex-direction:column;align-items:center;gap:32px;border-top:1px solid rgb(245 246 250/.08);padding:56px 0;text-align:center}
+footer.f .top img{display:block;height:32px;width:auto;border-radius:0}
+footer.f ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 32px;padding:0;margin:0}footer.f li{margin:0;font-size:15px}
+footer.f a{color:#858ba3;text-decoration:none;transition:color .2s}footer.f a:hover{color:#f5f6fa}
+footer.f .bottom{display:flex;flex-direction:column;justify-content:space-between;gap:8px;border-top:1px solid rgb(245 246 250/.08);padding:24px 0;font-size:13.5px;color:#858ba3}footer.f .bottom p{margin:0;font-size:13.5px;color:#858ba3}
+@media(min-width:640px){footer.f .bottom{flex-direction:row}}
 `
 
 export function page(o: { title: string; description: string; path: string; type: 'website' | 'article'; ld: unknown[]; body: string; tokens: string; image?: string; extraHead?: string }) {
@@ -130,10 +136,28 @@ ${o.extraHead || ''}
 ${o.ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
 <style>${css(o.tokens)}</style></head>
 <body>
-<header class="top"><a href="/" aria-label="BwithU home" class="logo"><img src="/brand/lockup-white.svg" alt="BwithU" width="112" height="27"></a><nav aria-label="Main"><a class="hide" href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a class="go" href="https://app.bwithu.live/">Start your free call</a></nav></header>
+${header()}
 ${o.body}
-<footer class="f">&copy; ${new Date().getFullYear()} BwithU. <a href="/">Home</a> &middot; <a href="/blog/rss.xml">RSS</a></footer>
+${footer()}
 </body></html>`
+}
+
+const menuIcon = '<svg class="m" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>'
+
+/** Same header as the homepage Nav: lockup logo (26px, 34px on desktop), links, call button; CSS-only menu on mobile. */
+function header() {
+  const links = navLinks.map((l) => `<a href="${l.href}">${esc(l.label)}</a>`).join('')
+  return `<header class="top"><nav aria-label="Main" class="wrap"><a href="/" aria-label="BwithU home" class="logo"><img src="/brand/lockup-white.svg" alt="BwithU"></a>
+<div class="links">${links}</div>
+<a class="go" href="${APP_URL}">Start your free call</a>
+<details><summary aria-label="Menu">${menuIcon}</summary><div class="panel">${links}<a class="go" href="${APP_URL}">Start free call</a></div></details></nav></header>`
+}
+
+/** Same footer as the homepage Footer. */
+function footer() {
+  return `<footer class="f"><div class="wrap"><div class="top"><img src="/brand/lockup-white.svg" alt="BwithU">
+<ul>${footerLinks.map((l) => `<li><a href="${l.href}"${l.external ? ' target="_blank" rel="noopener"' : ''}>${esc(l.label)}</a></li>`).join('')}</ul></div>
+<div class="bottom"><p>&copy; ${new Date().getFullYear()} BwithU. For people 18 and over.</p><a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></div></div></footer>`
 }
 
 export const crumbs = (items: [string, string][]) => ({
