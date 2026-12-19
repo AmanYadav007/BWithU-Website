@@ -227,3 +227,31 @@
 .voice-wave i:nth-child(3) { height: 100%; }
 @keyframes voice-wave { 0%, 100% { transform: scaleY(0.45); } 50% { transform: scaleY(1); } }
 @media (prefers-reduced-motion: reduce) { .voice-wave i { animation: none; } }
+
+/* Call guidance: the main call button rings softly like an incoming call; tapping it opens "Calling Aiko…" (CallHandoff). */
+.ring-cta { position: relative; animation: ring-cta 3.2s ease-in-out infinite; }
+.ring-cta svg { animation: ring-phone 3.2s ease-in-out infinite; transform-origin: 50% 50%; }
+@keyframes ring-cta {
+  0%, 55%, 100% { box-shadow: 0 0 0 0 rgb(155 77 255 / 0); }
+  10% { box-shadow: 0 0 0 0 rgb(155 77 255 / 0.55); }
+  45% { box-shadow: 0 0 0 18px rgb(155 77 255 / 0); }
+}
+@keyframes ring-phone {
+  0%, 20%, 100% { transform: rotate(0); }
+  4%, 12% { transform: rotate(-14deg); }
+  8%, 16% { transform: rotate(14deg); }
+}
+.live-dot::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: #4ade80; animation: live-dot 2s ease-out infinite; }
+@keyframes live-dot { from { transform: scale(1); opacity: 0.7; } to { transform: scale(3); opacity: 0; } }
+.handoff { animation: handoff-in 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes handoff-in { from { opacity: 0; } }
+.handoff-ring { position: absolute; inset: 0; border-radius: 9999px; border: 2px solid rgb(168 85 247 / 0.55); animation: handoff-ring 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+@keyframes handoff-ring { from { transform: scale(1); opacity: 0.8; } to { transform: scale(1.8); opacity: 0; } }
+.handoff-dots i { font-style: normal; animation: handoff-dot 1.2s infinite; }
+.handoff-dots i:nth-child(2) { animation-delay: 0.2s; }
+.handoff-dots i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes handoff-dot { 0%, 60%, 100% { opacity: 0.2; } 30% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .ring-cta, .ring-cta svg, .live-dot::after, .handoff, .handoff-ring, .handoff-dots i { animation: none; }
+  .handoff-ring { display: none; }
+}
