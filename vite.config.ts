@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { buildJsonLd, buildStaticHtml } from './src/lib/seoData'
+import { renderAbout } from './build/about'
 import { loadPosts, renderList, renderPost, renderRss, sitemapEntries } from './build/blog'
 
 // Puts JSON-LD and crawlable text into the built HTML, so crawlers that skip JS still read them.
@@ -28,6 +29,7 @@ const blogPages = () => ({
     }
     out('blog/index.html', renderList(posts, tokens))
     for (const p of posts) out(`blog/${p.slug}/index.html`, renderPost(p, tokens))
+    out('about/index.html', renderAbout(tokens))
     out('blog/rss.xml', renderRss(posts))
     const sm = readFileSync('dist/sitemap.xml', 'utf8')
     out('sitemap.xml', sm.replace('</urlset>', `${sitemapEntries(posts)}\n</urlset>`))

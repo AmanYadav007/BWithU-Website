@@ -10,7 +10,6 @@ import { HowItWorks } from './sections/HowItWorks'
 import { Languages } from './sections/Languages'
 import { Moments } from './sections/Moments'
 import { PrivateByDesign } from './sections/PrivateByDesign'
-import { About } from './sections/About'
 import { AlwaysHere } from './sections/AlwaysHere'
 
 export default function App() {
@@ -28,7 +27,6 @@ export default function App() {
         <PrivateByDesign />
         <Moments />
         <AlwaysHere />
-        <About />
         <FAQ />
         <FinalCTA faceId={faceId} />
       </main>

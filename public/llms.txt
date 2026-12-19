@@ -12,8 +12,7 @@
 ## Links
 - Website: https://bwithu.live/
 - Start a free call: https://app.bwithu.live/
-- About: https://bwithu.live/#about
-- Founder: https://bwithu.live/#founder
+- About (and founder): https://bwithu.live/about/
 - Privacy: https://app.bwithu.live/ui/privacy.html
 - Terms: https://app.bwithu.live/ui/terms.html
 - X: https://x.com/BwithU0

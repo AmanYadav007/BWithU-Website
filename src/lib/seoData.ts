@@ -71,7 +71,7 @@ export function buildJsonLd() {
     name: founder.name,
     jobTitle: founder.role,
     image: `${URL_SITE}${founder.photo}`,
-    url: `${URL_SITE}/#founder`,
+    url: `${URL_SITE}/about/`,
     worksFor: { '@id': `${URL_SITE}/#org` },
     sameAs: founderSame,
   })
@@ -126,14 +126,10 @@ export function buildStaticHtml() {
   return `<div id="static-content" style="padding:96px 24px;max-width:720px;margin:0 auto;color:#f5f6fa;font-family:Manrope,system-ui,sans-serif">
 <h1>BwithU: an AI companion you can video-call</h1>
 <p>${esc(aboutLines.what)}</p>
-<h2>About BwithU</h2>
 <p>${esc(aboutLines.why)}</p>
 <ul>${aboutLines.different.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
 <p>Companions: Aiko, Maya, Elena and Zara.</p>
-<h2>Our journey</h2>
-<ol>${journey.map((j) => `<li>${esc(j.when)}: ${esc(j.title)} ${esc(j.text)}</li>`).join('')}</ol>
-<h2>Founder</h2>
-<p>${esc(founder.name)}, founder of BwithU. Motto: ${esc(founder.motto)}</p>
+<p><a href="/about/">About BwithU and ${esc(founder.name)}</a></p>
 <h2>Questions</h2>
 ${faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('\n')}
 <p><a href="https://app.bwithu.live/">Start a free call</a></p>

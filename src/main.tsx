@@ -13,4 +13,7 @@ createRoot(document.getElementById('root')!).render(
   </StrictMode>,
 )
 
+// Old #about links go to the About page.
+if (location.hash === '#about' || location.hash === '#founder') location.replace('/about/')
+
 startWarmup()

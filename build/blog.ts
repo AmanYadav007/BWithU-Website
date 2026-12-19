@@ -19,7 +19,7 @@ export type Post = {
   text: string
 }
 
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const abs = (u: string) => (u.startsWith('http') ? u : `${URL_SITE}${u.startsWith('/') ? '' : '/'}${u}`)
 
 export function parsePost(file: string, raw: string): Post {
@@ -78,7 +78,19 @@ body{margin:0;background:var(--color-background-body);color:var(--color-text-pri
 a{color:var(--color-text-accent)}
 header.top{display:flex;align-items:center;justify-content:space-between;max-width:720px;margin:0 auto;padding:20px 20px}
 header.top a{color:var(--ink);text-decoration:none;font-weight:700}
-header.top nav a{font-weight:500;color:var(--ink-2);margin-left:20px;font-size:15px}
+header.top nav{display:flex;align-items:center;gap:18px}
+header.top nav a{font-weight:500;color:var(--ink-2);font-size:15px}
+header.top nav a.go{background:var(--aurora);color:#fff;font-weight:700;padding:8px 16px;border-radius:999px;white-space:nowrap}
+@media(max-width:520px){header.top nav a.hide{display:none}}
+.tl{list-style:none;margin:1.5em 0 0;padding:0 0 0 0;border-left:1px solid var(--line-2)}.tl li{position:relative;padding:0 0 28px 24px;margin:0}
+.tl li:before{content:"";position:absolute;left:-5px;top:10px;width:10px;height:10px;border-radius:50%;background:var(--aurora)}
+.tl .w{font-size:14px;color:var(--ink-3);margin:0}.tl .tt{font-size:19px;font-weight:700;color:var(--ink);margin:2px 0 0}.tl .x{font-size:16px;margin:2px 0 0}
+.diff{list-style:none;padding:0}.diff li{color:var(--ink);padding-left:28px;position:relative;font-size:17px}.diff li:before{content:"\\2713";position:absolute;left:0;color:var(--cyan,#4fd8ff)}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
+.founder{display:flex;align-items:center;gap:16px;margin-top:64px;padding-top:28px;border-top:1px solid var(--line)}
+.founder .ph{width:56px;height:56px;border-radius:50%;overflow:hidden;flex:none}.founder img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform:scale(1.6);border-radius:0}
+.founder p{margin:0;font-size:15px;line-height:1.6}.founder .q{color:var(--ink-3)}
+.founder ul{list-style:none;display:flex;gap:14px;padding:0;margin:6px 0 0}.founder ul li{margin:0;font-size:14px}.founder ul a{color:var(--ink-3)}
 main{max-width:720px;margin:0 auto;padding:32px 20px 80px}
 h1{font-size:clamp(30px,6vw,44px);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
 h2{font-size:24px;margin:2.2em 0 .5em;letter-spacing:-.01em}h3{font-size:19px;margin:1.8em 0 .4em}
@@ -96,7 +108,7 @@ pre{background:var(--space-2);padding:16px;border-radius:12px;overflow:auto}pre 
 footer.f{max-width:720px;margin:0 auto;padding:24px 20px 48px;color:var(--ink-3);font-size:14px;border-top:1px solid var(--line)}
 `
 
-function page(o: { title: string; description: string; path: string; type: 'website' | 'article'; ld: unknown[]; body: string; tokens: string; image?: string; extraHead?: string }) {
+export function page(o: { title: string; description: string; path: string; type: 'website' | 'article'; ld: unknown[]; body: string; tokens: string; image?: string; extraHead?: string }) {
   const url = `${URL_SITE}${o.path}`
   const img = abs(o.image || '/og.png')
   return `<!doctype html>
@@ -118,13 +130,13 @@ ${o.extraHead || ''}
 ${o.ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
 <style>${css(o.tokens)}</style></head>
 <body>
-<header class="top"><a href="/" aria-label="BwithU home">BwithU</a><nav aria-label="Main"><a href="/#companions">Companions</a><a href="/blog/">Blog</a></nav></header>
+<header class="top"><a href="/" aria-label="BwithU home">BwithU</a><nav aria-label="Main"><a class="hide" href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a class="go" href="https://app.bwithu.live/">Start your free call</a></nav></header>
 ${o.body}
 <footer class="f">&copy; ${new Date().getFullYear()} BwithU. <a href="/">Home</a> &middot; <a href="/blog/rss.xml">RSS</a></footer>
 </body></html>`
 }
 
-const crumbs = (items: [string, string][]) => ({
+export const crumbs = (items: [string, string][]) => ({
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
   itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${URL_SITE}${path}` })),
 })
