@@ -3,6 +3,7 @@ import { Logo } from './Logo'
 
 const links = [
   { label: 'Companions', href: '/#companions' },
+  { label: 'About', href: '/about/' },
   { label: 'Feedback', href: site.feedback },
   { label: 'Privacy', href: site.privacy },
   { label: 'Terms', href: site.terms },
