@@ -77,7 +77,7 @@ const css = (tokens: string) => `${tokens}
 body{margin:0;background:var(--color-background-body);color:var(--color-text-primary);font-family:Manrope,system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
 a{color:var(--color-text-accent)}
 header.top{display:flex;align-items:center;justify-content:space-between;max-width:720px;margin:0 auto;padding:20px 20px}
-header.top a{color:var(--ink);text-decoration:none;font-weight:700}
+header.top a{color:var(--ink);text-decoration:none;font-weight:700}header.top{gap:16px}header.top a.logo{display:flex;flex:none}header.top a.logo img{height:26px;width:auto}@media(max-width:440px){header.top a.logo img{height:20px}header.top nav{gap:12px}header.top nav a{font-size:14px}header.top nav a.go{padding:7px 12px}header.top{padding:16px}}
 header.top nav{display:flex;align-items:center;gap:18px}
 header.top nav a{font-weight:500;color:var(--ink-2);font-size:15px}
 header.top nav a.go{background:var(--aurora);color:#fff;font-weight:700;padding:8px 16px;border-radius:999px;white-space:nowrap}
@@ -88,7 +88,7 @@ header.top nav a.go{background:var(--aurora);color:#fff;font-weight:700;padding:
 .diff{list-style:none;padding:0}.diff li{color:var(--ink);padding-left:28px;position:relative;font-size:17px}.diff li:before{content:"\\2713";position:absolute;left:0;color:var(--cyan,#4fd8ff)}
 .eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
 .founder{display:flex;align-items:center;gap:16px;margin-top:64px;padding-top:28px;border-top:1px solid var(--line)}
-.founder .ph{width:56px;height:56px;border-radius:50%;overflow:hidden;flex:none}.founder img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform:scale(1.6);border-radius:0}
+.founder .ph{width:56px;height:56px;border-radius:50%;overflow:hidden;flex:none}.founder img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.25);border-radius:0}
 .founder p{margin:0;font-size:15px;line-height:1.6}.founder .q{color:var(--ink-3)}
 .founder ul{list-style:none;display:flex;gap:14px;padding:0;margin:6px 0 0}.founder ul li{margin:0;font-size:14px}.founder ul a{color:var(--ink-3)}
 main{max-width:720px;margin:0 auto;padding:32px 20px 80px}
@@ -130,7 +130,7 @@ ${o.extraHead || ''}
 ${o.ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
 <style>${css(o.tokens)}</style></head>
 <body>
-<header class="top"><a href="/" aria-label="BwithU home">BwithU</a><nav aria-label="Main"><a class="hide" href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a class="go" href="https://app.bwithu.live/">Start your free call</a></nav></header>
+<header class="top"><a href="/" aria-label="BwithU home" class="logo"><img src="/brand/lockup-white.svg" alt="BwithU" width="112" height="27"></a><nav aria-label="Main"><a class="hide" href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><a class="go" href="https://app.bwithu.live/">Start your free call</a></nav></header>
 ${o.body}
 <footer class="f">&copy; ${new Date().getFullYear()} BwithU. <a href="/">Home</a> &middot; <a href="/blog/rss.xml">RSS</a></footer>
 </body></html>`
