@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Background } from './components/Background'
-import { CallHandoff } from './components/CallHandoff'
 import { Footer } from './components/Footer'
 import { Nav } from './components/Nav'
 import { Companions } from './sections/Companions'
@@ -19,7 +18,6 @@ export default function App() {
   return (
     <>
       <Background />
-      <CallHandoff />
       <Nav faceId={faceId} />
       <main>
         <Hero onFace={setFaceId} />

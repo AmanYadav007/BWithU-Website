@@ -44,6 +44,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="preload" as="image" href="/faces/aiko.jpg" />
 
+    <!-- The crawlable text inside #root is for search engines and screen readers. It stays in the HTML but is hidden
+         visually, so nobody sees unstyled text before the page mounts (React then replaces it). -->
+    <style>html,body{background:#080a12}#static-content{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}</style>
     <!--JSONLD-->
     <link rel="preload" as="image" href="/faces/hd/aiko.webp" fetchpriority="high" />
 </head>
