@@ -147,8 +147,8 @@ ${faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('\n')}
 export const companyFacts: { label: string; value: string }[] = [
   { label: 'Founded', value: '2025' },
   { label: 'Based in', value: 'Mumbai, India' },
-  { label: 'Founder', value: 'Aman Yadav' },
   { label: 'Funding', value: 'Self-funded' },
   { label: 'Registered', value: 'MSME (Udyam), Government of India' },
+  { label: 'Programs', value: 'NVIDIA Inception · AWS Activate' },
   { label: 'Contact', value: 'hello@bwithu.live' },
 ]
