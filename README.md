@@ -22,6 +22,12 @@ npm run build && npx wrangler pages deploy dist --project-name bwithu-website
 
 `public/_redirects` sends `/privacy` and `/terms` to the app's pages, which are the single source of truth.
 
+## Blog
+
+1. Add one file `content/blog/<slug>.md` with frontmatter: `title`, `description`, `date` (YYYY-MM-DD), `slug`, `tags: [a, b]`, optional `cover`. Add `draft: true` to hide it.
+2. `npm run build` prerenders `/blog/<slug>/` as static HTML (Article JSON-LD, canonical, OG), the `/blog/` list, `/blog/rss.xml` and the sitemap entries. No JS needed for crawlers.
+3. Push and deploy as usual. Code lives in `build/blog.ts`; tests: `npm test`.
+
 ## Content
 
 - `src/lib/site.ts`: every link (app, privacy, terms, email, X) and the free-minutes figure.

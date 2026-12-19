@@ -2,17 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Plus } from 'lucide-react'
 import { useId, useState } from 'react'
 import { SectionHeader } from '../components/SectionHeader'
-import { site } from '../lib/site'
-
-export const faqs = [
-  { q: 'Is it free?', a: `Yes. ${site.freeMinutes} free minutes a day, no sign-up.` },
-  { q: 'Do I need to sign up?', a: 'No. Tap “Start free call” and talk.' },
-  { q: 'Is the camera required?', a: 'No. She only sees you if you turn your camera on.' },
-  { q: 'Is it private?', a: 'We don’t store your call audio or transcripts. What she remembers about you is saved on your device, not our servers, and you can delete it anytime.' },
-  { q: 'Which languages?', a: 'English, Hindi, Hinglish and Spanish.' },
-  { q: 'Do I need an app?', a: 'No. It works in your browser, on your phone or computer.' },
-  { q: 'Is she a real person?', a: 'No. She’s an AI companion, with a lifelike face and voice.' },
-]
+import { faqs } from '../lib/seoData'
 
 export function FAQ() {
   const [open, setOpen] = useState<number | null>(0)

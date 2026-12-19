@@ -9,6 +9,7 @@ const links = [
   { label: 'Contact', href: `mailto:${site.email}` },
   { label: 'Instagram', href: site.instagram, external: true },
   { label: 'X', href: site.x, external: true },
+  { label: 'LinkedIn', href: site.linkedin, external: true },
 ]
 
 export function Footer() {
