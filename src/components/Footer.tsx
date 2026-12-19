@@ -1,17 +1,6 @@
 import { site } from '../lib/site'
+import { footerLinks as links } from '../lib/links'
 import { Logo } from './Logo'
-
-const links = [
-  { label: 'Companions', href: '/#companions' },
-  { label: 'About', href: '/about/' },
-  { label: 'Feedback', href: site.feedback },
-  { label: 'Privacy', href: site.privacy },
-  { label: 'Terms', href: site.terms },
-  { label: 'Contact', href: `mailto:${site.email}` },
-  { label: 'Instagram', href: site.instagram, external: true },
-  { label: 'X', href: site.x, external: true },
-  { label: 'LinkedIn', href: site.linkedin, external: true },
-]
 
 export function Footer() {
   return (
@@ -25,7 +14,7 @@ export function Footer() {
                 <a
                   href={l.href}
                   className="text-[15px] text-ink-3 transition-colors hover:text-ink"
-                  {...('external' in l && l.external && { target: '_blank', rel: 'noopener' })}
+                  {...(l.external && { target: '_blank', rel: 'noopener' })}
                 >
                   {l.label}
                 </a>

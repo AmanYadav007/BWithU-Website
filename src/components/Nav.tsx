@@ -3,15 +3,8 @@ import { Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { FACES } from '../lib/companions'
 import { callLink } from '../lib/site'
+import { navLinks as links } from '../lib/links'
 import { Logo } from './Logo'
-
-const links = [
-  { href: '/#companions', label: 'Companions' },
-  { href: '/#how', label: 'How it works' },
-  { href: '/about/', label: 'About' },
-  { href: '/blog/', label: 'Blog' },
-  { href: '/#faq', label: 'FAQ' },
-]
 
 export function Nav({ faceId }: { faceId: string }) {
   const face = FACES.find((f) => f.id === faceId) ?? FACES[0]

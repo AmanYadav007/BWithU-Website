@@ -41,6 +41,13 @@ export const aboutLines = {
   ],
 }
 
+/** Short honest lines next to the founder portrait on /about. */
+export const founderLines = [
+  'A solo founder, building BwithU from India.',
+  'He builds it with a team of AI agents he manages.',
+  'One question behind every choice: “How would Apple do it?”',
+]
+
 export const journey = [
   { when: 'About 5 years ago', title: 'It started in a diary.', text: 'Aman wrote down an idea: someone always there to talk to.' },
   { when: 'Before AI was everywhere', title: 'He built alone.', text: 'The first prototypes were a chat-based AI companion, with accounts and memory.' },
