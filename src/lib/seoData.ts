@@ -26,7 +26,7 @@ export const founder = {
   name: 'Aman Yadav',
   role: 'Founder',
   motto: 'Boring discipline.',
-  photo: '/founder/aman-yadav.webp',
+  photo: '/founder/aman-yadav-stage.webp',
   alt: 'Aman Yadav, founder of BwithU',
 }
 

@@ -101,23 +101,23 @@ function Founder() {
   const socials = (Object.entries(founderSocials) as [keyof typeof founderSocials, string][]).filter(([, u]) => u)
   return (
     <section className="relative overflow-x-clip py-20 sm:py-28">
-      <div className="container-x grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
-        <Reveal className="relative mx-auto w-full max-w-[580px]">
+      <div className="container-x grid items-start gap-12 lg:gap-16">
+        <Reveal className="relative mx-auto w-full max-w-[1100px]">
           <div aria-hidden className="absolute -inset-8 rounded-[48px] opacity-70 blur-3xl" style={{ background: 'radial-gradient(60% 50% at 20% 15%, rgb(155 77 255 / 0.45), transparent), radial-gradient(55% 45% at 85% 90%, rgb(56 189 248 / 0.3), transparent)' }} />
           <figure className="relative rounded-[36px] bg-gradient-to-br from-aurora/70 via-white/10 to-cyan/60 p-px shadow-[0_40px_120px_-30px_rgb(0_0_0/0.9)]">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-[35px] bg-space-2">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[35px] bg-space-2 sm:aspect-[16/9]">
               <img
-                src={founder.photo}
+                src="/founder/aman-yadav-stage.webp"
                 alt={founder.alt}
-                width={1080}
-                height={1440}
+                width={1672}
+                height={941}
                 loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover object-[50%_30%]"
+                className="absolute inset-0 h-full w-full object-cover object-[78%_30%] sm:object-center"
               />
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-transparent from-50% via-space/60 via-70% to-space" />
+              <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-transparent from-55% via-space/50 via-75% to-space/95" />
               <div aria-hidden className="absolute inset-0 mix-blend-soft-light" style={{ background: 'linear-gradient(140deg, rgb(155 77 255 / 0.35), transparent 45%, rgb(56 189 248 / 0.3))' }} />
               <figcaption className="absolute inset-x-0 bottom-0 p-7 sm:p-10">
-                <blockquote className="text-[clamp(2.6rem,7vw,4.25rem)] leading-[0.95] font-bold tracking-[-0.04em] text-ink">
+                <blockquote className="text-[clamp(2.4rem,6vw,4.5rem)] leading-[0.95] font-bold tracking-[-0.04em] text-ink">
                   “{founder.motto}”
                 </blockquote>
                 <p className="mt-4 flex items-center gap-3 text-[15px] font-medium text-ink-2">
@@ -129,12 +129,13 @@ function Founder() {
           </figure>
         </Reveal>
 
-        <div>
+        <div className="mx-auto w-full max-w-[1100px] lg:grid lg:grid-cols-[1fr_1.2fr] lg:gap-16">
           <Reveal>
             <span className="eyebrow">The founder</span>
             <h2 className="h2 mt-4">Built in India, by one person.</h2>
           </Reveal>
-          <ul className="mt-10 space-y-6">
+          <div>
+          <ul className="mt-10 space-y-6 lg:mt-0">
             {founderLines.map((line, i) => (
               <Reveal as="li" key={line} delay={0.08 * (i + 1)} className="flex gap-4 border-t border-line pt-6 text-[clamp(1.15rem,2vw,1.35rem)] leading-snug text-ink">
                 <span aria-hidden className="mt-2.5 h-2 w-2 flex-none rounded-full bg-gradient-to-br from-aurora to-cyan" />
@@ -158,6 +159,7 @@ function Founder() {
               </ul>
             </Reveal>
           )}
+          </div>
         </div>
       </div>
     </section>
