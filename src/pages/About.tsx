@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
-import { ArrowRight, Github, Globe, Instagram, Languages, Linkedin, ShieldCheck, Sparkles, Twitter } from 'lucide-react'
+import { Github, Instagram, Linkedin, Twitter } from 'lucide-react'
 import { useRef } from 'react'
 import { AuroraFlow } from '../components/AuroraFlow'
 import { Background } from '../components/Background'
@@ -7,32 +7,14 @@ import { Footer } from '../components/Footer'
 import { Nav } from '../components/Nav'
 import { Reveal } from '../components/Reveal'
 import { SectionHeader } from '../components/SectionHeader'
-import SpotlightCard from '../components/reactbits/SpotlightCard'
-import { FACES } from '../lib/companions'
-import { aboutLines, founder, founderLines, founderSocials, journey } from '../lib/seoData'
-import { callLink, site } from '../lib/site'
-
-const DIFFERENT = [
-  { Icon: Languages, title: 'Speaks your language', text: aboutLines.different[0] },
-  { Icon: ShieldCheck, title: 'Private by design', text: aboutLines.different[1] },
-  { Icon: Globe, title: 'Nothing to install', text: aboutLines.different[2] },
-  { Icon: Sparkles, title: 'Free, every day', text: aboutLines.different[3] },
-]
+import { aboutLines, companyFacts, founder, founderLines, founderSocials, journey } from '../lib/seoData'
 
 const SOCIAL_ICONS = { linkedin: Linkedin, x: Twitter, instagram: Instagram, github: Github } as const
 const SOCIAL_NAMES = { linkedin: 'LinkedIn', x: 'X', instagram: 'Instagram', github: 'GitHub' } as const
 
-function CallButton({ className = '' }: { className?: string }) {
-  return (
-    <a href={callLink('aiko')} className={`btn btn-primary h-[60px] w-full max-w-[320px] px-9 text-[17px] font-semibold sm:w-auto ${className}`}>
-      Start your free call <ArrowRight size={19} />
-    </a>
-  )
-}
-
 function Hero() {
   return (
-    <section className="relative flex min-h-[86svh] items-center overflow-hidden pt-28 pb-20 lg:pt-36">
+    <section className="relative flex min-h-[60svh] items-center overflow-hidden pt-32 pb-12 lg:pt-40">
       <div aria-hidden className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black_45%,transparent)]">
         <AuroraFlow />
       </div>
@@ -50,33 +32,31 @@ function Hero() {
             {aboutLines.what.split('. ')[0]}. {aboutLines.why.split('. ')[1]}
           </p>
         </Reveal>
-        <Reveal delay={0.24} className="mt-10 flex flex-col items-center gap-4">
-          <CallButton />
-          <p className="text-[14px] text-ink-3">{site.freeMinutes} free minutes a day · No sign-up</p>
-        </Reveal>
       </div>
     </section>
   )
 }
 
-function Different() {
+function Company() {
   return (
-    <section className="relative py-20 sm:py-28">
+    <section className="relative py-16 sm:py-24">
       <div className="container-x">
-        <SectionHeader eyebrow="What makes it different" title="Simple. Private. Yours." align="center" />
-        <ul className="mx-auto mt-14 grid max-w-[1000px] gap-5 sm:grid-cols-2">
-          {DIFFERENT.map(({ Icon, title, text }, i) => (
-            <Reveal as="li" key={title} delay={i * 0.08}>
-              <SpotlightCard spotlightColor="rgb(155 77 255)" intensity={0.16} className="glass h-full !rounded-[28px] !p-8 sm:!p-10">
-                <span className="grid h-12 w-12 place-items-center rounded-2xl border border-line-2 bg-white/[0.04]">
-                  <Icon size={24} strokeWidth={1.6} className="text-cyan-soft" />
-                </span>
-                <h3 className="mt-8 text-[24px] leading-tight font-semibold tracking-[-0.015em]">{title}</h3>
-                <p className="mt-3 text-[17px] leading-relaxed text-ink-2">{text}</p>
-              </SpotlightCard>
-            </Reveal>
-          ))}
-        </ul>
+        <SectionHeader eyebrow="The company" title="BwithU at a glance." align="center" />
+        <Reveal className="mx-auto mt-12 max-w-3xl">
+          <dl className="grid grid-cols-1 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-white/[0.02] sm:grid-cols-2 sm:divide-y-0">
+            {companyFacts.map((f, i) => (
+              <div
+                key={f.label}
+                className={`px-7 py-6 ${i >= 2 ? 'sm:border-t sm:border-line' : ''} ${i % 2 === 1 ? 'sm:border-l sm:border-line' : ''}`}
+              >
+                <dt className="text-[13px] font-semibold uppercase tracking-[0.14em] text-ink-3">{f.label}</dt>
+                <dd className="mt-2 text-[18px] font-semibold text-ink">
+                  {f.label === 'Contact' ? <a href={`mailto:${f.value}`} className="hover:text-aurora">{f.value}</a> : f.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
       </div>
     </section>
   )
@@ -184,30 +164,6 @@ function Founder() {
   )
 }
 
-function FinalBand() {
-  return (
-    <section className="relative py-20 sm:py-28">
-      <div className="container-x">
-        <Reveal className="relative overflow-hidden rounded-[36px] border border-line-2 bg-space-2 px-6 py-16 text-center sm:py-24">
-          <div aria-hidden className="glow-aurora pointer-events-none absolute top-[-40%] left-1/2 h-[120%] w-[80%] -translate-x-1/2 opacity-60" />
-          <div className="relative">
-            <div className="mx-auto flex w-fit -space-x-4">
-              {FACES.map((f) => (
-                <img key={f.id} src={f.image} alt="" width={76} height={76} className="h-[60px] w-[60px] rounded-full border-[3px] border-space-2 object-cover object-[50%_25%] sm:h-[76px] sm:w-[76px]" />
-              ))}
-            </div>
-            <h2 className="mx-auto mt-8 max-w-3xl text-[clamp(2.3rem,6vw,4.25rem)] leading-[1.04] font-semibold tracking-[-0.03em]">
-              Say hi. <span className="text-gradient">She’s waiting.</span>
-            </h2>
-            <CallButton className="mt-10" />
-            <p className="mt-5 text-[14px] text-ink-3">{site.freeMinutes} free minutes a day · No sign-up</p>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  )
-}
-
 export default function About() {
   return (
     <>
@@ -215,10 +171,9 @@ export default function About() {
       <Nav faceId="aiko" />
       <main>
         <Hero />
-        <Different />
+        <Company />
         <Journey />
         <Founder />
-        <FinalBand />
       </main>
       <Footer />
     </>

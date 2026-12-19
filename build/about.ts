@@ -2,7 +2,7 @@
  * About page: dist/about/index.html is the built homepage shell (same JS/CSS bundle, so the same Nav, Footer and logo)
  * with About's own title, meta, canonical, JSON-LD and crawlable text. React (src/pages/About.tsx) replaces the text on load.
  */
-import { URL_SITE, aboutLines, founder, founderLines, founderSocials, journey } from '../src/lib/seoData.ts'
+import { URL_SITE, aboutLines, companyFacts, founder, founderLines, founderSocials, journey } from '../src/lib/seoData.ts'
 import { crumbs, esc } from './blog.ts'
 
 export const ABOUT_TITLE = 'About BwithU: someone always there to talk to'
@@ -25,14 +25,13 @@ export function aboutStaticHtml() {
 <h1>Someone always there to talk to.</h1>
 <p>${esc(aboutLines.what)}</p>
 <p>${esc(aboutLines.why)}</p>
-<h2>What makes it different</h2>
-<ul>${aboutLines.different.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
+<h2>The company</h2>
+<dl>${companyFacts.map((f) => `<dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd>`).join('')}</dl>
 <h2>Our journey</h2>
 <ol>${journey.map((j) => `<li><p>${esc(j.when)}</p><h3>${esc(j.title)}</h3><p>${esc(j.text)}</p></li>`).join('')}</ol>
 <h2>The founder</h2>
 <figure><img src="${esc(founder.photo)}" alt="${esc(founder.alt)}" width="270" height="360"><figcaption>&ldquo;${esc(founder.motto)}&rdquo; ${esc(founder.name)}, ${esc(founder.role)}</figcaption></figure>
 <ul>${founderLines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
-<p><a href="https://app.bwithu.live/">Start your free call</a></p>
 </div>`
 }
 
