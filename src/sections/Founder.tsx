@@ -14,14 +14,13 @@ export function FounderNote() {
   return (
     <div id="founder" className="mt-16 flex max-w-2xl items-center gap-4 border-t border-line pt-8">
       <span className="h-14 w-14 shrink-0 overflow-hidden rounded-full">
-      <span className="h-14 w-14 shrink-0 overflow-hidden rounded-full">
       <img
         src={founder.photo}
         alt={founder.alt}
         width={56}
         height={56}
         loading="lazy"
-        className="h-14 w-14 shrink-0 rounded-full object-cover object-[50%_22%] scale-[1.6]"
+        className="h-full w-full object-cover object-[50%_22%] scale-[1.6]"
       />
       </span>
       <div className="min-w-0 text-[15px] leading-relaxed text-ink-2">
