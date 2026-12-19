@@ -2,7 +2,7 @@
  * About page: dist/about/index.html is the built homepage shell (same JS/CSS bundle, so the same Nav, Footer and logo)
  * with About's own title, meta, canonical, JSON-LD and crawlable text. React (src/pages/About.tsx) replaces the text on load.
  */
-import { URL_SITE, aboutLines, companyFacts, founder, founderLines, founderSocials, journey } from '../src/lib/seoData.ts'
+import { URL_SITE, aboutLines, companyFacts, thanks, founder, founderLines, founderSocials, journey } from '../src/lib/seoData.ts'
 import { crumbs, esc } from './blog.ts'
 
 export const ABOUT_TITLE = 'About BwithU: someone always there to talk to'
@@ -32,6 +32,9 @@ export function aboutStaticHtml() {
 <h2>The founder</h2>
 <figure><img src="${esc(founder.photo)}" alt="${esc(founder.alt)}" width="270" height="360"><figcaption>&ldquo;${esc(founder.motto)}&rdquo; ${esc(founder.name)}, ${esc(founder.role)}</figcaption></figure>
 <ul>${founderLines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
+<h2>Thank you</h2>
+<p>Tools and services: ${thanks.partners.map(esc).join(', ')}.</p>
+<p>Open source: ${thanks.openSource.map(esc).join(', ')}.</p>
 </div>`
 }
 

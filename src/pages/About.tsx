@@ -7,7 +7,7 @@ import { Footer } from '../components/Footer'
 import { Nav } from '../components/Nav'
 import { Reveal } from '../components/Reveal'
 import { SectionHeader } from '../components/SectionHeader'
-import { aboutLines, companyFacts, founder, founderLines, founderSocials, journey } from '../lib/seoData'
+import { aboutLines, companyFacts, thanks, founder, founderLines, founderSocials, journey } from '../lib/seoData'
 
 const SOCIAL_ICONS = { linkedin: Linkedin, x: Twitter, instagram: Instagram, github: Github } as const
 const SOCIAL_NAMES = { linkedin: 'LinkedIn', x: 'X', instagram: 'Instagram', github: 'GitHub' } as const
@@ -177,6 +177,34 @@ function Founder() {
   )
 }
 
+function Thanks() {
+  const Row = ({ title, items }: { title: string; items: string[] }) => (
+    <div>
+      <p className="text-center text-[13px] font-semibold uppercase tracking-[0.14em] text-ink-3">{title}</p>
+      <ul className="mt-5 flex flex-wrap justify-center gap-3">
+        {items.map((n) => (
+          <li key={n} className="rounded-full border border-line-2 bg-white/[0.03] px-5 py-2.5 text-[15px] font-medium text-ink-2">
+            {n}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+  return (
+    <section className="relative py-20 sm:py-28">
+      <div className="container-x">
+        <SectionHeader eyebrow="Thank you" title="Built with help from great people." align="center">
+          BwithU stands on the work of these teams and open-source projects.
+        </SectionHeader>
+        <Reveal className="mx-auto mt-12 max-w-3xl space-y-10">
+          <Row title="Tools and services" items={thanks.partners} />
+          <Row title="Open source" items={thanks.openSource} />
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
 export default function About() {
   return (
     <>
@@ -187,6 +215,7 @@ export default function About() {
         <Company />
         <Journey />
         <Founder />
+        <Thanks />
       </main>
       <Footer />
     </>
