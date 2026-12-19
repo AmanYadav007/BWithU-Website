@@ -1,5 +1,5 @@
 import { useReducedMotion } from 'framer-motion'
-import { ArrowRight, Globe, Languages, Maximize2, Mic, MoreHorizontal, Phone, Video } from 'lucide-react'
+import { Globe, Languages, Maximize2, Mic, MoreHorizontal, Phone, Video } from 'lucide-react'
 import { useEffect } from 'react'
 import { callLink, site } from '../lib/site'
 
@@ -37,7 +37,7 @@ function Glass({ children, size = 'h-[clamp(40px,4.2vw,60px)] w-[clamp(40px,4.2v
 
 /**
  * Hero v4 (10 Dec 2026): what BwithU is + ONE button into the app. The call window on the right is a decorative ambient
- * loop (like a GIF): chrome is HTML/CSS, only Aiko and the "You" tile are video. Not a link, nothing to press.
+ * loop (like a GIF): chrome is HTML/CSS, only Aiko and the "You" tile are video. The window is also a call link.
  * Theme: Midnight (dark), like the rest of the page and the app. Porcelain is not used here, it would break the page.
  */
 export function Hero({ onFace }: { onFace: (id: string) => void }) {
@@ -78,8 +78,8 @@ export function Hero({ onFace }: { onFace: (id: string) => void }) {
           </p>
 
           <div className="order-3 flex flex-col items-center gap-2.5 lg:mt-9 lg:items-start">
-            <a href={callLink(HERO_FACE)} data-cta="hero" className="btn btn-primary h-[54px] w-full max-w-[420px] px-10 text-[18px] font-semibold lg:h-[64px] lg:w-auto">
-              Start your free call <ArrowRight size={20} />
+            <a href={callLink(HERO_FACE)} data-cta="hero" className="btn btn-primary ring-cta h-[54px] w-full max-w-[420px] px-10 text-[18px] font-semibold lg:h-[64px] lg:w-auto">
+              Start your free call <Phone size={20} />
             </a>
             <p className="text-[13px] text-ink-3 lg:hidden">{site.freeMinutes} free minutes a day · no sign-up</p>
           </div>
@@ -94,11 +94,12 @@ export function Hero({ onFace }: { onFace: (id: string) => void }) {
           </ul>
         </div>
 
-        {/* Ambient loop of a call with Aiko. Purely decorative: not a link, nothing to press. */}
-        <div
-          role="img"
-          aria-label="A person on a video call with Aiko, the BwithU companion."
-          className="pointer-events-none relative order-2 mx-auto aspect-[4/5] h-[calc(100svh-330px)] min-h-[240px] max-w-full select-none overflow-hidden lg:h-auto lg:w-full lg:max-w-none lg:aspect-[15/16] select-none overflow-hidden rounded-[clamp(28px,3.4vw,48px)] bg-space-2 shadow-[0_0_0_1px_rgb(245_247_255/0.16),inset_0_1px_0_rgb(255_255_255/0.28),0_60px_120px_-30px_rgb(0_0_0/0.9),0_0_90px_-20px_rgb(155_77_255/0.35)] lg:max-w-none"
+        {/* Ambient loop of a call with Aiko. Tapping it starts the call (same link as the button), so the picture is never a dead end. */}
+        <a
+          href={callLink(HERO_FACE)}
+          aria-label="Start a free video call with Aiko, the BwithU companion."
+          tabIndex={-1}
+          className="relative order-2 mx-auto aspect-[4/5] h-[calc(100svh-330px)] min-h-[240px] max-w-full select-none overflow-hidden lg:h-auto lg:w-full lg:max-w-none lg:aspect-[15/16] select-none overflow-hidden rounded-[clamp(28px,3.4vw,48px)] bg-space-2 shadow-[0_0_0_1px_rgb(245_247_255/0.16),inset_0_1px_0_rgb(255_255_255/0.28),0_60px_120px_-30px_rgb(0_0_0/0.9),0_0_90px_-20px_rgb(155_77_255/0.35)] lg:max-w-none"
         >
           <Clip name="aiko-call" reduce={reduce} className="absolute inset-0 h-full w-full object-cover" />
           {/* Frosted inner edge */}
@@ -106,7 +107,7 @@ export function Hero({ onFace }: { onFace: (id: string) => void }) {
 
           <div className="absolute inset-x-[4%] top-[4%] flex items-start justify-between">
             <span className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-black/30 py-2 pl-3.5 pr-3.5 text-[clamp(13px,1.4vw,18px)] font-semibold text-ink backdrop-blur-md">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#4ade80] shadow-[0_0_8px_#4ade80]" />
+              <span className="live-dot relative h-2.5 w-2.5 rounded-full bg-[#4ade80] shadow-[0_0_8px_#4ade80]" />
               Aiko
               <span className="voice-wave flex h-4 items-center gap-[2px]" aria-hidden>
                 {[0, 1, 2, 3, 4].map((b) => (
@@ -133,7 +134,7 @@ export function Hero({ onFace }: { onFace: (id: string) => void }) {
             <Glass><MoreHorizontal size={22} /></Glass>
             <Glass tone="!border-white/20 !bg-[#e5484d]"><Phone size={22} className="rotate-[135deg]" fill="currentColor" /></Glass>
           </div>
-        </div>
+        </a>
       </div>
     </section>
   )

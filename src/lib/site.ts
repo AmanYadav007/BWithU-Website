@@ -3,8 +3,8 @@ export const site = {
   name: 'BwithU',
   tagline: 'Your AI companion, always with you.',
   url: 'https://bwithu.live',
-  /** The call app. Faces and voices can be preselected with ?face= and ?voice=. */
-  app: 'https://app.bwithu.live/',
+  /** The call app. Faces and voices can be preselected with ?face= and ?voice=. VITE_APP_URL points local preview at a local app. */
+  app: ((import.meta.env.VITE_APP_URL as string | undefined)?.replace(/\/?$/, '/')) || 'https://app.bwithu.live/',
   /** Built on the app's dev branch (Nov 2026); live once the app is deployed. */
   feedback: 'https://app.bwithu.live/#/feedback',
   privacy: 'https://app.bwithu.live/ui/privacy.html',
