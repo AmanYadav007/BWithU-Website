@@ -41,6 +41,13 @@ export const aboutLines = {
   ],
 }
 
+export const journey = [
+  { when: 'About 5 years ago', title: 'It started in a diary.', text: 'Aman wrote down an idea: someone always there to talk to.' },
+  { when: 'Before AI was everywhere', title: 'He built alone.', text: 'The first prototypes were a chat-based AI companion, with accounts and memory.' },
+  { when: 'Many MVPs later', title: 'Lots of versions, lots of lessons.', text: 'Each one taught what a companion should and should not be.' },
+  { when: 'Today', title: 'A live face and a real voice.', text: 'Video-call her in your browser, in Hindi, English and Spanish.' },
+]
+
 export const faqs = [
   { q: 'Is it free?', a: 'Yes. 7 free minutes a day, no sign-up.' },
   { q: 'Do I need to sign up or install an app?', a: 'No. Open BwithU in your browser, tap “Start free call” and talk. It works on your phone or computer.' },
@@ -123,6 +130,8 @@ export function buildStaticHtml() {
 <p>${esc(aboutLines.why)}</p>
 <ul>${aboutLines.different.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
 <p>Companions: Aiko, Maya, Elena and Zara.</p>
+<h2>Our journey</h2>
+<ol>${journey.map((j) => `<li>${esc(j.when)}: ${esc(j.title)} ${esc(j.text)}</li>`).join('')}</ol>
 <h2>Founder</h2>
 <p>${esc(founder.name)}, founder of BwithU. Motto: ${esc(founder.motto)}</p>
 <h2>Questions</h2>
