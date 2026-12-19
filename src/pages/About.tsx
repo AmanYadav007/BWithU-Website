@@ -56,6 +56,17 @@ function Company() {
               </div>
             ))}
           </dl>
+          <div className="mt-8 flex flex-col items-center gap-3">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-ink-3">Proud member of</p>
+            <img
+              src="/partners/nvidia-inception.webp"
+              alt="NVIDIA Inception Program member"
+              width={720}
+              height={309}
+              loading="lazy"
+              className="h-16 w-auto rounded-[4px] sm:h-20"
+            />
+          </div>
         </Reveal>
       </div>
     </section>
