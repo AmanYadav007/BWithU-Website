@@ -82,14 +82,17 @@ export function MinutesStat({ className = '' }: { className?: string }) {
 
 /**
  * The big moment: a quiet band with the number. Space is held while the first answer is on its way; if there is
- * no number to show, the band is not there at all. The count starts when it scrolls into view.
+ * no number to show, the band is not there at all, even if a later refresh succeeds. The count starts when it scrolls into view.
  * `showLive`: only one place per page says who is talking right now.
  */
 export function MinutesBand({ showLive = false }: { showLive?: boolean }) {
   const t = useTotals()
   const ref = useRef<HTMLElement>(null)
   const seen = useInView(ref, { once: true, amount: 0.5 })
-  if (t.status === 'hidden') return null
+  // Once the band has been left out it stays out for this page view: it must not push the page down later.
+  const [dropped, setDropped] = useState(false)
+  if (t.status === 'hidden' && !dropped) setDropped(true)
+  if (dropped || t.status === 'hidden') return null
   return (
     <section ref={ref} aria-label="Minutes talked on BwithU" className="relative py-6 sm:py-10">
       <div className="container-x flex min-h-[200px] flex-col items-center justify-center text-center sm:min-h-[236px]">
