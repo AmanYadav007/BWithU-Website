@@ -149,12 +149,12 @@ export const companyFacts: { label: string; value: string }[] = [
   { label: 'Based in', value: 'Mumbai, India' },
   { label: 'Funding', value: 'Self-funded' },
   { label: 'Registered', value: 'MSME (Udyam), Government of India' },
-  { label: 'Programs', value: 'NVIDIA Inception · AWS Activate' },
+  { label: 'Programs', value: 'NVIDIA Inception · AWS Activate · Cartesia Startups Grant · Sarvam Startup Program' },
   { label: 'Contact', value: 'hello@bwithu.live' },
 ]
 
-/** "Thank you" credits on the About page: services and open-source work BwithU is built with. Names only (no logos). */
+/** "Thank you" credits on the About page: services and open-source work BwithU is built with. Names only: logos are only shown for the startup programs (About.tsx). */
 export const thanks = {
-  partners: ['Anthropic (Claude Code)', 'NVIDIA', 'Sarvam AI', 'Modal', 'Cloudflare', 'Contabo', 'PostHog', 'Microsoft'],
+  partners: ['Anthropic (Claude Code)', 'NVIDIA', 'Sarvam AI', 'Cartesia', 'Modal', 'Cloudflare', 'Contabo', 'PostHog', 'Microsoft'],
   openSource: ['OpenAvatarChat', 'LAM', 'Pocket TTS by Kyutai', 'Silero VAD', 'SenseVoice', 'faster-whisper'],
 }

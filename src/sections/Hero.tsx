@@ -101,7 +101,7 @@ export function Hero({ onFace }: { onFace: (id: string) => void }) {
           href={callLink(HERO_FACE)}
           aria-label="Start a free video call with Aiko, the BwithU companion."
           tabIndex={-1}
-          className="relative order-2 mx-auto aspect-[4/5] h-[calc(100svh-376px)] min-h-[240px] max-w-full select-none overflow-hidden lg:h-auto lg:w-full lg:max-w-none lg:aspect-[15/16] select-none overflow-hidden rounded-[clamp(28px,3.4vw,48px)] bg-space-2 shadow-[0_0_0_1px_rgb(245_247_255/0.16),inset_0_1px_0_rgb(255_255_255/0.28),0_60px_120px_-30px_rgb(0_0_0/0.9),0_0_90px_-20px_rgb(155_77_255/0.35)] lg:max-w-none"
+          className="relative order-2 mx-auto aspect-[4/5] h-[calc(100svh-408px)] min-h-[240px] max-w-full select-none overflow-hidden lg:h-auto lg:w-full lg:max-w-none lg:aspect-[15/16] select-none overflow-hidden rounded-[clamp(28px,3.4vw,48px)] bg-space-2 shadow-[0_0_0_1px_rgb(245_247_255/0.16),inset_0_1px_0_rgb(255_255_255/0.28),0_60px_120px_-30px_rgb(0_0_0/0.9),0_0_90px_-20px_rgb(155_77_255/0.35)] lg:max-w-none"
         >
           <Clip name="aiko-call" reduce={reduce} className="absolute inset-0 h-full w-full object-cover" />
           {/* Frosted inner edge */}

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Background } from './components/Background'
 import { Footer } from './components/Footer'
+import { MinutesBand } from './components/MinutesStat'
 import { Nav } from './components/Nav'
 import { Companions } from './sections/Companions'
 import { FAQ } from './sections/FAQ'
@@ -21,6 +22,7 @@ export default function App() {
       <Nav faceId={faceId} />
       <main>
         <Hero onFace={setFaceId} />
+        <MinutesBand />
         <HowItWorks />
         <Companions />
         <Languages />
