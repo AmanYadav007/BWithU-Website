@@ -4,6 +4,7 @@ import { useRef } from 'react'
 import { AuroraFlow } from '../components/AuroraFlow'
 import { Background } from '../components/Background'
 import { Footer } from '../components/Footer'
+import { MinutesBand } from '../components/MinutesStat'
 import { Nav } from '../components/Nav'
 import { Reveal } from '../components/Reveal'
 import { SectionHeader } from '../components/SectionHeader'
@@ -37,6 +38,36 @@ function Hero() {
   )
 }
 
+/**
+ * Startup programs BwithU was accepted into. Every logo is the official file, unaltered, so all four sit on
+ * the same white tile (there is no official light-on-dark AWS Activate logo). Widths are tuned for equal weight.
+ */
+const PROGRAMS = [
+  { name: 'NVIDIA Inception', src: '/partners/nvidia-inception.webp', alt: 'NVIDIA Inception Program member', width: 720, height: 311, size: 'max-w-[168px]' },
+  { name: 'AWS Activate', src: '/partners/aws-activate.png', alt: 'AWS Activate', width: 253, height: 69, size: 'max-w-[136px]' },
+  { name: 'Cartesia Startups Grant', src: '/partners/cartesia-startups.svg', alt: 'Cartesia Startups', width: 604, height: 62, size: 'max-w-[196px]' },
+  { name: 'Sarvam Startup Program', src: '/partners/sarvam.svg', alt: 'Sarvam', width: 202, height: 32, size: 'max-w-[136px]' },
+]
+
+function Programs() {
+  return (
+    <Reveal className="mx-auto mt-16 max-w-5xl text-center">
+      <h3 className="text-[13px] font-semibold uppercase tracking-[0.14em] text-ink-3">Startup programs</h3>
+      <p className="mt-2 text-[17px] text-ink-2">BwithU has been accepted into these programs.</p>
+      <ul className="mt-7 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+        {PROGRAMS.map((p) => (
+          <li key={p.name}>
+            <div className="flex h-24 items-center justify-center rounded-2xl bg-white px-3 sm:h-28 sm:px-4">
+              <img src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" className={`h-auto w-full ${p.size}`} />
+            </div>
+            <p className="mt-3 text-[13px] leading-snug font-medium text-ink-3">{p.name}</p>
+          </li>
+        ))}
+      </ul>
+    </Reveal>
+  )
+}
+
 function Company() {
   return (
     <section className="relative py-16 sm:py-24">
@@ -56,18 +87,8 @@ function Company() {
               </div>
             ))}
           </dl>
-          <div className="mt-8 flex flex-col items-center gap-3">
-            <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-ink-3">Proud member of</p>
-            <img
-              src="/partners/nvidia-inception.webp"
-              alt="NVIDIA Inception Program member"
-              width={720}
-              height={309}
-              loading="lazy"
-              className="h-16 w-auto rounded-[4px] sm:h-20"
-            />
-          </div>
         </Reveal>
+        <Programs />
       </div>
     </section>
   )
@@ -212,6 +233,7 @@ export default function About() {
       <Nav faceId="aiko" />
       <main>
         <Hero />
+        <MinutesBand showLive />
         <Company />
         <Journey />
         <Founder />

@@ -17,3 +17,15 @@ export function visibleLive(data: unknown): number | null {
   if (typeof n !== 'number' || !Number.isFinite(n) || n < 1) return null
   return Math.floor(n)
 }
+
+/** "pending" until the first answer, "hidden" when there is no number to show, "ready" with the real numbers. */
+export type TotalsState =
+  | { status: 'pending' }
+  | { status: 'hidden' }
+  | { status: 'ready'; minutes: number; live: number | null }
+
+/** The state after a fetch. A failed refresh (null) keeps the last good number. */
+export function nextTotals(prev: TotalsState, fetched: { minutes: number; live: number | null } | null): TotalsState {
+  if (fetched) return { status: 'ready', ...fetched }
+  return prev.status === 'ready' ? prev : { status: 'hidden' }
+}

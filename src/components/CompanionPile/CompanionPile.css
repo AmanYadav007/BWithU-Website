@@ -1,0 +1,94 @@
+.cp {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Photos fall in through a soft top edge instead of a hard clip line. */
+.cp-stage {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(to bottom, transparent, black 48px);
+}
+
+.cp-body {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-background-raised);
+  color: var(--color-text-primary);
+  box-shadow: 0 8px 24px rgb(0 0 0 / var(--cp-shadow));
+  visibility: hidden;
+  touch-action: none;
+  cursor: grab;
+  will-change: transform;
+  transition: scale 180ms var(--ease-soft);
+}
+
+.cp[data-fixed] .cp-body {
+  touch-action: pan-y;
+  cursor: pointer;
+}
+
+.cp-body:focus-visible {
+  border-radius: 50%;
+  z-index: 100000 !important;
+}
+
+.cp-body[data-held] {
+  cursor: grabbing;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cp-body:hover {
+    scale: var(--cp-hover);
+    z-index: 100000 !important;
+  }
+}
+
+.cp-body img,
+.cp-initial {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.cp-initial {
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+}
+
+.cp-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 100001;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--space);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}

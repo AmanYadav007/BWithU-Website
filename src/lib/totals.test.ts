@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { MIN_MINUTES_TO_SHOW, visibleLive, visibleMinutes } from './totalsCore.ts'
+import { MIN_MINUTES_TO_SHOW, nextTotals, visibleLive, visibleMinutes } from './totalsCore.ts'
 
 test('hidden below the threshold', () => {
   assert.equal(visibleMinutes({ total_minutes: MIN_MINUTES_TO_SHOW - 1 }), null)
@@ -22,4 +22,10 @@ test('live callers: never zero, never broken', () => {
   assert.equal(visibleLive(null), null)
   assert.equal(visibleLive({ live_calls: 1 }), 1)
   assert.equal(visibleLive({ live_calls: 4.7 }), 4)
+})
+test('state: a number is shown, a first failure hides, a failed refresh keeps the last good number', () => {
+  const ready = nextTotals({ status: 'pending' }, { minutes: 715, live: null })
+  assert.deepEqual(ready, { status: 'ready', minutes: 715, live: null })
+  assert.deepEqual(nextTotals({ status: 'pending' }, null), { status: 'hidden' })
+  assert.equal(nextTotals(ready, null), ready)
 })

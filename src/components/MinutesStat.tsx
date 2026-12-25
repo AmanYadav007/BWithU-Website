@@ -1,48 +1,19 @@
-import { animate, useReducedMotion } from 'framer-motion'
+import { animate, useInView, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
-import { POLL_MS, fetchTotals } from '../lib/totals'
+import { useTotals } from '../lib/useTotals'
 
-/**
- * "<N> minutes of real conversations and counting": the real total from the app server, refreshed every few minutes,
- * counted up once (not under reduced motion). The slot keeps a fixed height, so nothing jumps when it appears.
- * Shows nothing until a real number at or above MIN_MINUTES_TO_SHOW arrives. A failed refresh keeps the last good number.
- * "N talking right now" appears only when at least one call is live.
- */
-export function MinutesStat({ className = '' }: { className?: string }) {
+const LABEL = 'minutes of real conversations, and counting'
+const format = (n: number) => n.toLocaleString('en-US')
+
+/** The number, counted up once it is allowed to start. Screen readers get the final value only. */
+function Count({ value, start = true }: { value: number; start?: boolean }) {
   const reduce = useReducedMotion()
-  const [minutes, setMinutes] = useState<number | null>(null)
-  const [live, setLive] = useState<number | null>(null)
   const [shown, setShown] = useState(0)
   const from = useRef(0)
 
   useEffect(() => {
-    const ctrl = new AbortController()
-    let timer = 0
-    const tick = async () => {
-      if (!document.hidden) {
-        const t = await fetchTotals(ctrl.signal)
-        if (t) {
-          setMinutes(t.minutes)
-          setLive(t.live)
-        }
-      }
-      if (!ctrl.signal.aborted) timer = window.setTimeout(tick, POLL_MS)
-    }
-    tick()
-    return () => {
-      ctrl.abort()
-      window.clearTimeout(timer)
-    }
-  }, [])
-
-  useEffect(() => {
-    if (minutes === null) return
-    if (reduce) {
-      from.current = minutes
-      setShown(minutes)
-      return
-    }
-    const controls = animate(from.current, minutes, {
+    if (!start || reduce) return
+    const controls = animate(from.current, value, {
       duration: from.current === 0 ? 1.8 : 1.1,
       ease: 'easeOut',
       onUpdate: (v) => {
@@ -51,24 +22,70 @@ export function MinutesStat({ className = '' }: { className?: string }) {
       },
     })
     return () => controls.stop()
-  }, [minutes, reduce])
+  }, [value, start, reduce])
 
-  const ready = minutes !== null
   return (
-    <div className={`min-h-[44px] text-[14px] leading-[22px] text-ink-3 transition-opacity duration-700 ${ready ? 'opacity-100' : 'opacity-0'} ${className}`} aria-live="off">
-      {ready && (
-        <>
-          <p>
-            <span className="font-semibold tabular-nums text-ink-2">{shown.toLocaleString('en-US')}</span> minutes of real conversations, and counting
-          </p>
-          {live !== null && (
-            <p className="mt-0.5 flex items-center justify-center gap-2 lg:justify-start">
-              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#4ade80] shadow-[0_0_6px_#4ade80]" />
-              {live === 1 ? '1 person is talking right now' : `${live} people are talking right now`}
+    <>
+      {/* The invisible final value holds the width, so the digits counting up move nothing around them. */}
+      <span aria-hidden className="inline-grid tabular-nums">
+        <span className="invisible [grid-area:1/1]">{format(value)}</span>
+        <span className={`[grid-area:1/1] ${start || reduce ? '' : 'invisible'}`}>{format(reduce ? value : shown)}</span>
+      </span>
+      <span className="sr-only">{format(value)}</span>
+    </>
+  )
+}
+
+/** Brand-colour dot: the total is growing. Green is kept for "someone is talking right now". */
+function Dot({ className = '' }: { className?: string }) {
+  return (
+    <span aria-hidden className={`relative inline-flex h-2 w-2 flex-none ${className}`}>
+      <span className="absolute inset-0 animate-ping rounded-full bg-cyan opacity-60 motion-reduce:animate-none" />
+      <span className="relative h-2 w-2 rounded-full bg-cyan" />
+    </span>
+  )
+}
+
+function Live({ live, className = '' }: { live: number; className?: string }) {
+  return (
+    <p className={`flex items-center gap-2 text-ink-3 ${className}`}>
+      <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#4ade80] shadow-[0_0_6px_#4ade80]" />
+      {live === 1 ? '1 person is talking right now' : `${live} people are talking right now`}
+    </p>
+  )
+}
+
+/**
+ * The big moment: a quiet band with the number. Space is held while the first answer is on its way; if there is
+ * no number to show, the band is not there at all, even if a later refresh succeeds. The count starts when it scrolls into view.
+ * `showLive`: says who is talking right now ('mobile': on phones only).
+ */
+export function MinutesBand({ showLive = false }: { showLive?: boolean | 'mobile' }) {
+  const t = useTotals()
+  const ref = useRef<HTMLElement>(null)
+  const seen = useInView(ref, { once: true, amount: 0.5 })
+  // Once the band has been left out it stays out for this page view: it must not push the page down later.
+  const [dropped, setDropped] = useState(false)
+  if (t.status === 'hidden' && !dropped) setDropped(true)
+  if (dropped || t.status === 'hidden') return null
+  return (
+    <section ref={ref} aria-label="Minutes talked on BwithU" className="relative py-6 sm:py-10">
+      <div className="container-x flex min-h-[200px] flex-col items-center justify-center text-center sm:min-h-[236px]">
+        {t.status === 'ready' && (
+          <>
+            <p className="text-[clamp(6rem,26vw,10rem)] leading-none font-bold tracking-[-0.05em] text-ink">
+              <Count value={t.minutes} start={seen} />
             </p>
-          )}
-        </>
-      )}
-    </div>
+            <p className="mt-3 max-w-[24ch] text-[clamp(1.15rem,2.4vw,1.5rem)] leading-snug font-semibold text-balance text-ink-2 sm:max-w-none">
+              <Dot className="mr-2.5 mb-0.5 align-middle" />
+              {LABEL}
+            </p>
+            {showLive && t.live !== null && (
+              <Live live={t.live} className={`mt-3 text-[14px] ${showLive === 'mobile' ? 'lg:hidden' : ''}`} />
+            )}
+          </>
+        )}
+      </div>
+    </section>
   )
 }
