@@ -149,7 +149,7 @@ export const companyFacts: { label: string; value: string }[] = [
   { label: 'Based in', value: 'Mumbai, India' },
   { label: 'Funding', value: 'Self-funded' },
   { label: 'Registered', value: 'MSME (Udyam), Government of India' },
-  { label: 'Programs', value: 'NVIDIA Inception · AWS Activate · Cartesia Startups Grant · Sarvam Startup Program' },
+  { label: 'Programs', value: 'NVIDIA Inception · AWS Activate · Cartesia Startups Grant' },
   { label: 'Contact', value: 'hello@bwithu.live' },
 ]
 

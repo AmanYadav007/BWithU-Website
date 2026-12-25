@@ -39,22 +39,21 @@ function Hero() {
 }
 
 /**
- * Startup programs BwithU was accepted into. Every logo is the official file, unaltered, so all four sit on
+ * Startup programs BwithU was accepted into. Every logo is the official file, unaltered, so all three sit on
  * the same white tile (there is no official light-on-dark AWS Activate logo). Widths are tuned for equal weight.
  */
 const PROGRAMS = [
   { name: 'NVIDIA Inception', src: '/partners/nvidia-inception.webp', alt: 'NVIDIA Inception Program member', width: 720, height: 311, size: 'max-w-[168px]' },
   { name: 'AWS Activate', src: '/partners/aws-activate.png', alt: 'AWS Activate', width: 253, height: 69, size: 'max-w-[136px]' },
   { name: 'Cartesia Startups Grant', src: '/partners/cartesia-startups.svg', alt: 'Cartesia Startups', width: 604, height: 62, size: 'max-w-[196px]' },
-  { name: 'Sarvam Startup Program', src: '/partners/sarvam.svg', alt: 'Sarvam', width: 202, height: 32, size: 'max-w-[136px]' },
 ]
 
 function Programs() {
   return (
-    <Reveal className="mx-auto mt-16 max-w-5xl text-center">
+    <Reveal className="mx-auto mt-16 max-w-3xl text-center">
       <h3 className="text-[13px] font-semibold uppercase tracking-[0.14em] text-ink-3">Startup programs</h3>
       <p className="mt-2 text-[17px] text-ink-2">BwithU has been accepted into these programs.</p>
-      <ul className="mt-7 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+      <ul className="mx-auto mt-7 grid max-w-xs grid-cols-1 gap-3 sm:max-w-none sm:grid-cols-3 lg:gap-4">
         {PROGRAMS.map((p) => (
           <li key={p.name}>
             <div className="flex h-24 items-center justify-center rounded-2xl bg-white px-3 sm:h-28 sm:px-4">
