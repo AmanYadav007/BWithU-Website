@@ -56,34 +56,9 @@ function Live({ live, className = '' }: { live: number; className?: string }) {
 }
 
 /**
- * Small version, under the hero call button. The slot keeps a fixed height, so nothing jumps when the number arrives.
- * Shows nothing until a real number at or above MIN_MINUTES_TO_SHOW arrives.
- */
-export function MinutesStat({ className = '' }: { className?: string }) {
-  const t = useTotals()
-  const ready = t.status === 'ready'
-  return (
-    <div className={`flex min-h-[58px] flex-col items-center transition-opacity duration-700 lg:items-start ${ready ? 'opacity-100' : 'opacity-0'} ${className}`}>
-      {ready && (
-        <>
-          <p className="flex items-center gap-2.5">
-            <Dot />
-            <span className="text-[34px] leading-[40px] font-bold tracking-[-0.03em] text-ink">
-              <Count value={t.minutes} />
-            </span>
-            <span className="max-w-[24ch] text-left text-[13px] leading-[17px] font-medium text-balance text-ink-2">{LABEL}</span>
-          </p>
-          {t.live !== null && <Live live={t.live} className="text-[13px] leading-[18px]" />}
-        </>
-      )}
-    </div>
-  )
-}
-
-/**
  * The big moment: a quiet band with the number. Space is held while the first answer is on its way; if there is
  * no number to show, the band is not there at all, even if a later refresh succeeds. The count starts when it scrolls into view.
- * `showLive`: only one place per page says who is talking right now ('mobile': the hero says it on desktop only).
+ * `showLive`: says who is talking right now ('mobile': on phones only).
  */
 export function MinutesBand({ showLive = false }: { showLive?: boolean | 'mobile' }) {
   const t = useTotals()

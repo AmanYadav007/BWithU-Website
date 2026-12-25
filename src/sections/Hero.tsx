@@ -1,7 +1,6 @@
 import { useReducedMotion } from 'framer-motion'
 import { Globe, Languages, Maximize2, Mic, MoreHorizontal, Phone, Video } from 'lucide-react'
 import { useEffect, useRef } from 'react'
-import { MinutesStat } from '../components/MinutesStat'
 import { callLink, site } from '../lib/site'
 
 /** The face shown in the clip; the main button calls her (the app opens with her picked). */
@@ -101,10 +100,6 @@ export function Hero({ onFace }: { onFace: (id: string) => void }) {
               Start your free call <Phone size={20} />
             </a>
             <p data-free className="text-[13px] leading-[18px] text-ink-3 lg:hidden">{site.freeMinutes} free minutes a day · no sign-up</p>
-            {/* Desktop only: on phones the big count further down is the one place the number shows. */}
-            <div className="hidden lg:block">
-              <MinutesStat className="lg:mt-3 lg:text-left" />
-            </div>
           </div>
 
           <ul className="mt-12 hidden flex-col items-center gap-4 text-[14px] text-ink-2 lg:flex lg:flex-row lg:flex-wrap lg:gap-y-3 lg:justify-start">
