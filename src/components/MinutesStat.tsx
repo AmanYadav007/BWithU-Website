@@ -83,9 +83,9 @@ export function MinutesStat({ className = '' }: { className?: string }) {
 /**
  * The big moment: a quiet band with the number. Space is held while the first answer is on its way; if there is
  * no number to show, the band is not there at all, even if a later refresh succeeds. The count starts when it scrolls into view.
- * `showLive`: only one place per page says who is talking right now.
+ * `showLive`: only one place per page says who is talking right now ('mobile': the hero says it on desktop only).
  */
-export function MinutesBand({ showLive = false }: { showLive?: boolean }) {
+export function MinutesBand({ showLive = false }: { showLive?: boolean | 'mobile' }) {
   const t = useTotals()
   const ref = useRef<HTMLElement>(null)
   const seen = useInView(ref, { once: true, amount: 0.5 })
@@ -105,7 +105,9 @@ export function MinutesBand({ showLive = false }: { showLive?: boolean }) {
               <Dot className="mr-2.5 mb-0.5 align-middle" />
               {LABEL}
             </p>
-            {showLive && t.live !== null && <Live live={t.live} className="mt-3 text-[14px]" />}
+            {showLive && t.live !== null && (
+              <Live live={t.live} className={`mt-3 text-[14px] ${showLive === 'mobile' ? 'lg:hidden' : ''}`} />
+            )}
           </>
         )}
       </div>

@@ -1,6 +1,6 @@
 import { useReducedMotion } from 'framer-motion'
 import { Globe, Languages, Maximize2, Mic, MoreHorizontal, Phone, Video } from 'lucide-react'
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { MinutesStat } from '../components/MinutesStat'
 import { callLink, site } from '../lib/site'
 
@@ -15,10 +15,27 @@ const FEATURES = [
 
 /** One looping clip. Reduced motion gets the still poster only. */
 function Clip({ name, className, reduce }: { name: string; className: string; reduce: boolean | null }) {
+  const ref = useRef<HTMLVideoElement>(null)
+
+  // iOS Low Power Mode refuses autoplay: the poster stays, and the first tap anywhere starts the loop.
+  useEffect(() => {
+    const video = ref.current
+    if (!video) return
+    const events = ['touchend', 'click'] as const
+    const stop = () => events.forEach((e) => window.removeEventListener(e, play))
+    function play() {
+      video!.muted = true
+      video!.play()?.then(stop, () => {})
+    }
+    events.forEach((e) => window.addEventListener(e, play, { passive: true }))
+    play()
+    return stop
+  }, [reduce])
+
   const poster = `/hero/${name}-poster.jpg`
   if (reduce) return <img src={poster} alt="" aria-hidden className={className} />
   return (
-    <video className={className} autoPlay muted loop playsInline preload="metadata" poster={poster} aria-hidden tabIndex={-1}>
+    <video ref={ref} className={className} autoPlay muted loop playsInline preload="metadata" poster={poster} aria-hidden tabIndex={-1}>
       <source src={`/hero/${name}.webm`} type="video/webm" />
       <source src={`/hero/${name}.mp4`} type="video/mp4" />
     </video>
@@ -39,6 +56,7 @@ function Glass({ children, size = 'h-[clamp(40px,4.2vw,60px)] w-[clamp(40px,4.2v
 /**
  * Hero v4 (10 Dec 2026): what BwithU is + ONE button into the app. The call window on the right is a decorative ambient
  * loop (like a GIF): chrome is HTML/CSS, only Aiko and the "You" tile are video. The window is also a call link.
+ * Below lg the hero is exactly one screen (100svh): headline, the window taking all the space left, then the button.
  * Theme: Midnight (dark), like the rest of the page and the app. Porcelain is not used here, it would break the page.
  */
 export function Hero({ onFace }: { onFace: (id: string) => void }) {
@@ -46,7 +64,7 @@ export function Hero({ onFace }: { onFace: (id: string) => void }) {
   useEffect(() => onFace(HERO_FACE), [onFace])
 
   return (
-    <section id="top" className="relative overflow-x-clip pt-[68px] pb-4 lg:flex lg:min-h-[100svh] lg:items-center lg:pt-24 lg:pb-16">
+    <section id="top" className="relative flex h-[100svh] min-h-[540px] flex-col overflow-x-clip pt-[68px] pb-[max(16px,env(safe-area-inset-bottom))] lg:h-auto lg:min-h-[100svh] lg:flex-row lg:items-center lg:pt-24 lg:pb-16">
       {/* Soft curved aurora sweep behind the window. Static, no animation. */}
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -right-[10%] top-[8%] h-[85%] w-[70%] rounded-full opacity-90" style={{ background: 'radial-gradient(closest-side, rgb(155 77 255 / 0.28), transparent)' }} />
@@ -65,7 +83,7 @@ export function Hero({ onFace }: { onFace: (id: string) => void }) {
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-space" />
       </div>
 
-      <div className="container-x !px-6 lg:!px-8 relative grid items-center gap-12 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:gap-12">
+      <div className="container-x relative flex min-h-0 flex-1 flex-col items-center gap-3 lg:grid lg:flex-initial lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:gap-12">
         <div className="contents text-center lg:block lg:text-left">
 
           <h1 className="order-1 lg:mt-7 text-[clamp(2rem,9.4vw,3.6rem)] leading-[1.02] font-bold tracking-[-0.035em] lg:text-[clamp(3.4rem,5vw,4.8rem)]">
@@ -78,12 +96,15 @@ export function Hero({ onFace }: { onFace: (id: string) => void }) {
             A face-to-face call with an AI companion, right in your browser.
           </p>
 
-          <div className="order-3 flex flex-col items-center gap-2.5 lg:mt-9 lg:items-start">
+          <div className="relative z-10 order-3 flex w-full flex-col items-center gap-2 lg:mt-9 lg:items-start lg:gap-2.5">
             <a href={callLink(HERO_FACE)} data-cta="hero" className="btn btn-primary ring-cta h-[54px] w-full max-w-[420px] px-10 text-[18px] font-semibold lg:h-[64px] lg:w-auto">
               Start your free call <Phone size={20} />
             </a>
-            <p className="text-[13px] text-ink-3 lg:hidden">{site.freeMinutes} free minutes a day · no sign-up</p>
-            <MinutesStat className="mt-2 text-center lg:mt-3 lg:text-left" />
+            <p data-free className="text-[13px] leading-[18px] text-ink-3 lg:hidden">{site.freeMinutes} free minutes a day · no sign-up</p>
+            {/* Desktop only: on phones the big count further down is the one place the number shows. */}
+            <div className="hidden lg:block">
+              <MinutesStat className="lg:mt-3 lg:text-left" />
+            </div>
           </div>
 
           <ul className="mt-12 hidden flex-col items-center gap-4 text-[14px] text-ink-2 lg:flex lg:flex-row lg:flex-wrap lg:gap-y-3 lg:justify-start">
@@ -101,9 +122,9 @@ export function Hero({ onFace }: { onFace: (id: string) => void }) {
           href={callLink(HERO_FACE)}
           aria-label="Start a free video call with Aiko, the BwithU companion."
           tabIndex={-1}
-          className="relative order-2 mx-auto aspect-[4/5] h-[calc(100svh-408px)] min-h-[240px] max-w-full select-none overflow-hidden lg:h-auto lg:w-full lg:max-w-none lg:aspect-[15/16] select-none overflow-hidden rounded-[clamp(28px,3.4vw,48px)] bg-space-2 shadow-[0_0_0_1px_rgb(245_247_255/0.16),inset_0_1px_0_rgb(255_255_255/0.28),0_60px_120px_-30px_rgb(0_0_0/0.9),0_0_90px_-20px_rgb(155_77_255/0.35)] lg:max-w-none"
+          className="relative order-2 min-h-0 w-full flex-1 select-none overflow-hidden sm:max-w-[560px] lg:aspect-[15/16] lg:max-w-none lg:flex-none rounded-[clamp(28px,3.4vw,48px)] bg-space-2 shadow-[0_0_0_1px_rgb(245_247_255/0.16),inset_0_1px_0_rgb(255_255_255/0.28),0_60px_120px_-30px_rgb(0_0_0/0.9),0_0_90px_-20px_rgb(155_77_255/0.35)]"
         >
-          <Clip name="aiko-call" reduce={reduce} className="absolute inset-0 h-full w-full object-cover" />
+          <Clip name="aiko-hello" reduce={reduce} className="absolute inset-0 h-full w-full object-cover object-[50%_35%] lg:object-top" />
           {/* Frosted inner edge */}
           <span aria-hidden className="absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_6px_rgb(255_255_255/0.05),inset_0_0_40px_rgb(255_255_255/0.04)]" />
 
@@ -117,13 +138,13 @@ export function Hero({ onFace }: { onFace: (id: string) => void }) {
                 ))}
               </span>
             </span>
-            <span className="flex gap-3">
+            <span className="hidden gap-3 lg:flex">
               <Glass size="h-[clamp(34px,3.6vw,50px)] w-[clamp(34px,3.6vw,50px)]"><MoreHorizontal size={20} /></Glass>
               <Glass size="h-[clamp(34px,3.6vw,50px)] w-[clamp(34px,3.6vw,50px)]"><Maximize2 size={17} /></Glass>
             </span>
           </div>
 
-          <div className="absolute left-[4%] top-[17%] w-[30%] lg:w-[22%]">
+          <div className="absolute right-[4%] top-[4%] w-[21%] lg:right-auto lg:left-[4%] lg:top-[17%] lg:w-[22%]">
             <div className="relative aspect-[9/10] overflow-hidden rounded-[clamp(12px,1.6vw,22px)] border border-white/20 shadow-[0_10px_30px_-8px_rgb(0_0_0/0.6)]">
               <Clip name="you-call" reduce={reduce} className="h-full w-full object-cover" />
               <span className="absolute left-1/2 top-[7%] -translate-x-1/2 rounded-full bg-black/40 px-2.5 py-0.5 text-[clamp(10px,1.1vw,14px)] font-semibold text-ink backdrop-blur-md">You</span>
@@ -133,7 +154,9 @@ export function Hero({ onFace }: { onFace: (id: string) => void }) {
           <div className="absolute inset-x-0 bottom-[4.5%] flex justify-center gap-[2.6%]">
             <Glass><Mic size={22} /></Glass>
             <Glass><Video size={22} /></Glass>
-            <Glass><MoreHorizontal size={22} /></Glass>
+            <span className="hidden lg:block">
+              <Glass><MoreHorizontal size={22} /></Glass>
+            </span>
             <Glass tone="!border-white/20 !bg-[#e5484d]"><Phone size={22} className="rotate-[135deg]" fill="currentColor" /></Glass>
           </div>
         </a>

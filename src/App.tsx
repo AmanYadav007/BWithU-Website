@@ -22,7 +22,7 @@ export default function App() {
       <Nav faceId={faceId} />
       <main>
         <Hero onFace={setFaceId} />
-        <MinutesBand />
+        <MinutesBand showLive="mobile" />
         <HowItWorks />
         <Companions />
         <Languages />
